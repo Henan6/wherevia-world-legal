@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>WhereVia World — Legal &amp; Privacy</title>
+  <style>
+    :root {
+      --bg: #11131B;
+      --surface: #191C26;
+      --surface-hi: #212533;
+      --border: rgba(148, 143, 155, 0.22);
+      --text: #E6E8F2;
+      --muted: #A9A6B5;
+      --accent: #CEBDFF;
+      --accent-soft: rgba(206, 189, 255, 0.14);
+      --mint: #7BD8B8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 50% -10%, #192033 0%, #11131B 58%, #0D1017 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 22px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 42px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+    .brand-kicker {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .brand-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .hero {
+      margin-bottom: 32px;
+    }
+    .hero h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 32px;
+      font-weight: 500;
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 15.5px;
+      margin: 0;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 28px 0 36px;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .card:hover {
+      border-color: rgba(206, 189, 255, 0.55);
+      background: var(--surface-hi);
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+    .box h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--accent);
+    }
+    .box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .pill {
+      font-size: 12px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    [data-lang="fr"] { display: none; }
+    html[data-active-lang="fr"] [data-lang="en"] { display: none; }
+    html[data-active-lang="fr"] [data-lang="fr"] { display: block; }
+    html[data-active-lang="fr"] span[data-lang="fr"],
+    html[data-active-lang="fr"] a[data-lang="fr"] { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand-kicker">WhereVia World</div>
+        <h1 class="brand-title">
+          <span data-lang="en">Legal &amp; Privacy</span>
+          <span data-lang="fr">Mentions légales et confidentialité</span>
+        </h1>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-fr" type="button" onclick="setLang('fr')">FR</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div data-lang="en">
+        <h2>Personal urban geography, built on-device.</h2>
+        <p>WhereVia World turns your voluntary check-ins into personal living circles on your own phone — with no user accounts, no background tracking, and no third-party analytics.</p>
+      </div>
+      <div data-lang="fr">
+        <h2>Votre géographie urbaine personnelle, sur votre appareil.</h2>
+        <p>WhereVia World transforme vos check-ins volontaires en cercles de vie personnels sur votre téléphone — sans compte utilisateur, sans suivi en arrière-plan et sans outil d’analyse tiers.</p>
+      </div>
+      <div class="pill-list">
+        <span class="pill" data-lang="en">One-shot foreground location</span>
+        <span class="pill" data-lang="fr">Localisation ponctuelle au premier plan</span>
+        <span class="pill" data-lang="en">~50 m spatial cell (no exact GPS saved)</span>
+        <span class="pill" data-lang="fr">Cellule ~50 m (GPS exact non conservé)</span>
+        <span class="pill" data-lang="en">100% offline HD poster export</span>
+        <span class="pill" data-lang="fr">Export d’affiche HD 100 % hors ligne</span>
+        <span class="pill" data-lang="en">Zero trackers</span>
+        <span class="pill" data-lang="fr">Zéro traceur</span>
+      </div>
+    </section>
+
+    <nav class="cards" aria-label="Legal documents">
+      <a class="card" id="link-privacy" href="privacy.html">
+        <span class="card-tag" data-lang="en">Privacy</span>
+        <span class="card-tag" data-lang="fr">Confidentialité</span>
+        <h3 data-lang="en">Privacy Policy</h3>
+        <h3 data-lang="fr">Politique de confidentialité</h3>
+        <p data-lang="en">How WhereVia World handles one-shot check-in location, on-device storage, OS backups, Google Maps tiles, offline exports, and Photos permissions.</p>
+        <p data-lang="fr">Comment WhereVia World gère la localisation ponctuelle, le stockage local, les sauvegardes système, les tuiles Google Maps, l’export hors ligne et l’accès Photos.</p>
+      </a>
+      <a class="card" id="link-terms" href="terms.html">
+        <span class="card-tag" data-lang="en">Terms &amp; Licences</span>
+        <span class="card-tag" data-lang="fr">Conditions et licences</span>
+        <h3 data-lang="en">Terms of Service</h3>
+        <h3 data-lang="fr">Conditions d’utilisation</h3>
+        <p data-lang="en">Personal-use terms, non-navigation disclaimer, Google Maps terms, and full open geographic data attributions (Paris ODbL 1.0, ONS/OS 2026, NYC, Toronto, GeoNames).</p>
+        <p data-lang="fr">Conditions d’usage personnel, avertissement hors navigation, conditions Google Maps et attributions complètes des données ouvertes (Paris ODbL 1.0, ONS/OS 2026, NYC, Toronto, GeoNames).</p>
+      </a>
+    </nav>
+
+    <section class="box">
+      <div data-lang="en">
+        <h3>Contact</h3>
+        <p>For privacy, data-licence, or legal inquiries regarding WhereVia World, contact: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </div>
+      <div data-lang="fr">
+        <h3>Contact</h3>
+        <p>Pour toute question relative à la confidentialité, aux licences de données ou aux mentions légales de WhereVia World : <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </div>
+    </section>
+
+    <footer>
+      <span>WhereVia World · com.getwherevia.world</span>
+      <span data-lang="en">Static page · Zero cookies · Zero trackers</span>
+      <span data-lang="fr">Page statique · Zéro cookie · Zéro traceur</span>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var normalized = lang === 'fr' ? 'fr' : 'en';
+      document.documentElement.setAttribute('data-active-lang', normalized);
+      document.documentElement.setAttribute('lang', normalized);
+      document.getElementById('btn-en').classList.toggle('active', normalized === 'en');
+      document.getElementById('btn-fr').classList.toggle('active', normalized === 'fr');
+      document.getElementById('link-privacy').href = 'privacy.html?lang=' + normalized;
+      document.getElementById('link-terms').href = 'terms.html?lang=' + normalized;
+    }
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('lang');
+      var detected = q || ((navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      setLang(detected);
+    })();
+  </script>
+</body>
+</html>

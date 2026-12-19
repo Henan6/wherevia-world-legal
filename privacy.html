@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>WhereVia World — Privacy Policy / Politique de confidentialité</title>
+  <style>
+    :root {
+      --bg: #11131B;
+      --surface: #191C26;
+      --border: rgba(148, 143, 155, 0.22);
+      --text: #E6E8F2;
+      --muted: #B0ADBC;
+      --accent: #CEBDFF;
+      --accent-soft: rgba(206, 189, 255, 0.14);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 50% -10%, #192033 0%, #11131B 58%, #0D1017 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 22px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+    }
+    .back-link {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 500;
+      margin: 0;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    article section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+    p:last-child { margin-bottom: 0; }
+    ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    li { margin-bottom: 6px; }
+    a.ext { color: var(--accent); }
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    [data-lang="fr"] { display: none; }
+    html[data-active-lang="fr"] [data-lang="en"] { display: none; }
+    html[data-active-lang="fr"] [data-lang="fr"] { display: block; }
+    html[data-active-lang="fr"] span[data-lang="fr"],
+    html[data-active-lang="fr"] a[data-lang="fr"] { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <a class="back-link" id="link-home" href="index.html">
+          <span data-lang="en">&larr; WhereVia World Legal</span>
+          <span data-lang="fr">&larr; Mentions légales WhereVia World</span>
+        </a>
+        <h1>
+          <span data-lang="en">Privacy Policy</span>
+          <span data-lang="fr">Politique de confidentialité</span>
+        </h1>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-fr" type="button" onclick="setLang('fr')">FR</button>
+      </div>
+    </header>
+
+    <!-- ENGLISH -->
+    <article data-lang="en">
+      <div class="meta">Application: WhereVia World (com.getwherevia.world) · Effective: 2026</div>
+
+      <section>
+        <h2>1. Privacy-First Design</h2>
+        <p>WhereVia World is a personal urban life-map application designed to run on your device. You do not need an account to use the app. WhereVia World does not embed advertising SDKs, third-party analytics, crash-reporting trackers, or cross-app tracking identifiers (<code>NSPrivacyTracking = false</code>).</p>
+      </section>
+
+      <section>
+        <h2>2. Location Data (One-Shot Foreground Only)</h2>
+        <p>WhereVia World reads your device location once, and only when you explicitly tap <strong>Check in</strong>. There is no background location tracking and no passive movement logging.</p>
+        <p>Your exact GPS latitude and longitude are not saved in your visit records. On your phone, your position is immediately converted into a spatial H3 cell roughly 50 meters across, combined with the city name, the official area name where verified open boundaries are bundled, and the activity details you choose to enter.</p>
+        <p>Check-ins require a fresh foreground position accurate within 100 meters; simulated/mocked positions are rejected.</p>
+      </section>
+
+      <section>
+        <h2>3. Local On-Device Storage &amp; System Backups</h2>
+        <p>Your visit history, language preference, and settings are stored locally inside the app’s private storage on your phone. WhereVia World does not operate a cloud backend and does not transmit your visit records to WhereVia servers.</p>
+        <p>If operating-system device backup is enabled on your phone (for example, Apple iCloud Backup or Android Auto Backup), your device’s OS may include local app files in your personal account backup according to your system settings.</p>
+        <p>When you delete a visit, it is removed from your active list. For data-integrity recovery, a deleted visit may remain inside the app’s local safety copy until your next change, and in an earlier device backup until that OS backup is replaced.</p>
+      </section>
+
+      <section>
+        <h2>4. Interactive Base Map (Google Maps) &amp; Offline Place Naming</h2>
+        <p>To display the interactive dark base map, WhereVia World uses the Google Maps SDK. Displaying the map sends map tile requests from your device to Google. Those requests are governed by the <a class="ext" href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a> and the <a class="ext" href="https://maps.google.com/help/terms_maps" rel="noopener noreferrer">Google Maps/Google Earth Additional Terms of Service</a>.</p>
+        <p>Determining your city and area name during a check-in is performed completely offline on your phone using bundled public datasets (GeoNames and city open data). No reverse-geocoding network request is sent to third-party place-search APIs.</p>
+      </section>
+
+      <section>
+        <h2>5. Offline Poster Export, Photos Permission &amp; Sharing</h2>
+        <p>When you export a life-map poster, the 1080&times;1920 PNG image is rendered 100% offline on your device without Google Maps and without network access.</p>
+        <ul>
+          <li><strong>Zero metadata:</strong> Exported PNG images contain raw pixel data only—no EXIF headers, no GPS coordinates, no personal notes, and no manually typed place names.</li>
+          <li><strong>iOS Photos (Add-Only):</strong> Saving to your Photos library requests only <code>NSPhotoLibraryAddUsageDescription</code> (add-only access). WhereVia World never requests permission to read your existing photo library.</li>
+          <li><strong>Android Storage (API 29+):</strong> Saving writes directly to <code>Pictures/WhereVia</code> through Android scoped MediaStore with zero legacy external-storage permissions.</li>
+          <li><strong>Temporary share files:</strong> Sharing an image writes a temporary PNG inside the app’s private cache, exposed only to the system share sheet via a scoped <code>FileProvider</code> (Android) or <code>UIActivityViewController</code> (iOS), and cleaned up automatically.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Your Controls &amp; Deletion</h2>
+        <p>You can edit or delete individual visits at any time in History, reset the pre-check-in location notice in Settings, revoke location or Photos permissions in your operating system settings, or remove all local records by uninstalling WhereVia World.</p>
+      </section>
+
+      <section>
+        <h2>7. Contact</h2>
+        <p>If you have questions about this Privacy Policy, please contact: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <!-- FRENCH -->
+    <article data-lang="fr">
+      <div class="meta">Application : WhereVia World (com.getwherevia.world) · En vigueur : 2026</div>
+
+      <section>
+        <h2>1. Conception respectueuse de la vie privée</h2>
+        <p>WhereVia World est une application de carte de vie urbaine personnelle conçue pour fonctionner sur votre appareil. Aucun compte utilisateur n’est requis. WhereVia World n’intègre aucun SDK publicitaire, aucun outil d’analyse tiers ni aucun identifiant de suivi inter-applications (<code>NSPrivacyTracking = false</code>).</p>
+      </section>
+
+      <section>
+        <h2>2. Données de localisation (premier plan, ponctuelle uniquement)</h2>
+        <p>WhereVia World lit votre position une seule fois, uniquement lorsque vous appuyez volontairement sur <strong>Check-in</strong>. Aucun suivi en arrière-plan ni enregistrement passif de vos déplacements n’est effectué.</p>
+        <p>Vos coordonnées GPS exactes ne sont pas enregistrées dans vos visites. Sur votre téléphone, la position est immédiatement convertie en cellule spatiale H3 d’environ 50 mètres, associée au nom de la ville, au nom officiel de la zone lorsque des limites ouvertes vérifiées sont embarquées, ainsi qu’aux détails d’activité que vous saisissez.</p>
+        <p>Chaque check-in nécessite une position au premier plan récente et précise à moins de 100 mètres ; les positions simulées sont refusées.</p>
+      </section>
+
+      <section>
+        <h2>3. Stockage local sur l’appareil et sauvegardes système</h2>
+        <p>Votre historique de visites, votre choix de langue et vos réglages sont stockés localement dans l’espace privé de l’application sur votre téléphone. WhereVia World n’exploite pas de serveur cloud propre et n’envoie pas votre historique de visites vers des serveurs WhereVia.</p>
+        <p>Si la sauvegarde automatique du système d’exploitation est activée sur votre téléphone (par exemple Apple iCloud Backup ou la sauvegarde Android), ces sauvegardes système peuvent inclure les fichiers locaux de l’application selon les réglages de votre appareil.</p>
+        <p>Lorsqu’une visite est supprimée, elle disparaît de votre liste active. Pour préserver l’intégrité des fichiers, une visite supprimée peut subsister dans la copie de sécurité locale de l’application jusqu’à votre prochaine modification, et dans une sauvegarde système antérieure jusqu’à son renouvellement.</p>
+      </section>
+
+      <section>
+        <h2>4. Fond de carte interactif (Google Maps) et identification hors ligne</h2>
+        <p>Pour afficher le fond de carte interactif sombre, WhereVia World utilise le SDK Google Maps. L’affichage de la carte envoie des requêtes de tuiles cartographiques à Google, soumises aux <a class="ext" href="https://policies.google.com/privacy" rel="noopener noreferrer">Règles de confidentialité de Google</a> et aux <a class="ext" href="https://maps.google.com/help/terms_maps" rel="noopener noreferrer">Conditions supplémentaires de Google Maps/Google Earth</a>.</p>
+        <p>La détermination du nom de la ville et du quartier lors d’un check-in s’effectue intégralement hors ligne sur votre téléphone à partir de jeux de données publics embarqués (GeoNames et données ouvertes des villes). Aucune requête de géocodage inverse n’est envoyée à une API de recherche de lieux tierce.</p>
+      </section>
+
+      <section>
+        <h2>5. Export d’affiche hors ligne, autorisation Photos et partage</h2>
+        <p>Lorsque vous exportez une affiche de carte de vie, l’image PNG 1080&times;1920 est générée à 100 % hors ligne sur votre appareil sans Google Maps et sans connexion réseau.</p>
+        <ul>
+          <li><strong>Zéro métadonnée :</strong> Les fichiers PNG exportés contiennent uniquement des pixels — aucun en-tête EXIF, aucune coordonnée GPS, aucune note personnelle et aucun nom de lieu saisi manuellement.</li>
+          <li><strong>Photos iOS (ajout uniquement) :</strong> L’enregistrement dans votre photothèque utilise exclusivement <code>NSPhotoLibraryAddUsageDescription</code> (ajout seul). WhereVia World ne demande jamais l’accès en lecture à vos photos existantes.</li>
+          <li><strong>Stockage Android (API 29+) :</strong> L’enregistrement écrit directement dans <code>Pictures/WhereVia</code> via MediaStore sans aucune autorisation de stockage externe héritée.</li>
+          <li><strong>Fichiers temporaires de partage :</strong> Le partage crée un fichier PNG temporaire dans le cache privé de l’application, partagé uniquement via la feuille de partage système (<code>FileProvider</code> sur Android ou <code>UIActivityViewController</code> sur iOS), puis nettoyé automatiquement.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Vos choix et suppression des données</h2>
+        <p>Vous pouvez modifier ou supprimer chaque visite dans l’onglet Historique, réactiver l’avis de localisation dans Paramètres, révoquer les autorisations de localisation ou de photothèque dans les réglages système, ou supprimer l’ensemble des données locales en désinstallant WhereVia World.</p>
+      </section>
+
+      <section>
+        <h2>7. Contact</h2>
+        <p>Pour toute question concernant cette politique de confidentialité, veuillez contacter : <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <footer>
+      <span>WhereVia World · com.getwherevia.world</span>
+      <a class="ext" id="link-terms" href="terms.html">
+        <span data-lang="en">Terms of Service</span>
+        <span data-lang="fr">Conditions d’utilisation</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var normalized = lang === 'fr' ? 'fr' : 'en';
+      document.documentElement.setAttribute('data-active-lang', normalized);
+      document.documentElement.setAttribute('lang', normalized);
+      document.getElementById('btn-en').classList.toggle('active', normalized === 'en');
+      document.getElementById('btn-fr').classList.toggle('active', normalized === 'fr');
+      document.getElementById('link-home').href = 'index.html?lang=' + normalized;
+      document.getElementById('link-terms').href = 'terms.html?lang=' + normalized;
+    }
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('lang');
+      var detected = q || ((navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      setLang(detected);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>WhereVia World — Terms of Service / Conditions d’utilisation</title>
+  <style>
+    :root {
+      --bg: #11131B;
+      --surface: #191C26;
+      --border: rgba(148, 143, 155, 0.22);
+      --text: #E6E8F2;
+      --muted: #B0ADBC;
+      --accent: #CEBDFF;
+      --accent-soft: rgba(206, 189, 255, 0.14);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 50% -10%, #192033 0%, #11131B 58%, #0D1017 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 22px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+    }
+    .back-link {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 500;
+      margin: 0;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    article section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+    p:last-child { margin-bottom: 0; }
+    ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    li { margin-bottom: 8px; }
+    a.ext { color: var(--accent); }
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    [data-lang="fr"] { display: none; }
+    html[data-active-lang="fr"] [data-lang="en"] { display: none; }
+    html[data-active-lang="fr"] [data-lang="fr"] { display: block; }
+    html[data-active-lang="fr"] span[data-lang="fr"],
+    html[data-active-lang="fr"] a[data-lang="fr"] { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <a class="back-link" id="link-home" href="index.html">
+          <span data-lang="en">&larr; WhereVia World Legal</span>
+          <span data-lang="fr">&larr; Mentions légales WhereVia World</span>
+        </a>
+        <h1>
+          <span data-lang="en">Terms of Service</span>
+          <span data-lang="fr">Conditions d’utilisation</span>
+        </h1>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-fr" type="button" onclick="setLang('fr')">FR</button>
+      </div>
+    </header>
+
+    <!-- ENGLISH -->
+    <article data-lang="en">
+      <div class="meta">Application: WhereVia World (com.getwherevia.world) · Effective: 2026</div>
+
+      <section>
+        <h2>1. Acceptance &amp; Personal Use</h2>
+        <p>By downloading or using WhereVia World, you agree to these Terms of Service. WhereVia World is a personal urban life-map application licensed for your personal, non-commercial use on your own devices.</p>
+      </section>
+
+      <section>
+        <h2>2. Disclaimer — Not Navigation, Safety, or Proof of Presence</h2>
+        <p>WhereVia World is not a navigation, emergency, safety, or location-verification service. Recorded visits reflect only what your phone’s location sensor reported at the moment of check-in and do not constitute official or legal proof of presence.</p>
+      </section>
+
+      <section>
+        <h2>3. Your Records &amp; Exported Posters</h2>
+        <p>Your visit records remain stored on your phone under your control. When exporting or sharing a life-map poster, you are responsible for deciding whether to display area names or activity icons and where you share the resulting image.</p>
+        <p>Where public-licence data attribution appears in the footer of an exported poster, you agree not to remove or misrepresent required open-data licence notices if you redistribute the poster.</p>
+      </section>
+
+      <section>
+        <h2>4. Third-Party Services (Google Maps)</h2>
+        <p>WhereVia World includes Google Maps features and content for the interactive base map. By using the app, you agree to be bound by the <a class="ext" href="https://maps.google.com/help/terms_maps" rel="noopener noreferrer">Google Maps/Google Earth Additional Terms of Service</a> and the <a class="ext" href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
+      </section>
+
+      <section>
+        <h2>5. Open Geographic Data &amp; Font Attributions</h2>
+        <p>WhereVia World bundles offline open geographic datasets and fonts in accordance with their licences:</p>
+        <ul>
+          <li><strong>Paris (Quartiers):</strong> Data © Ville de Paris, licensed under the <strong>Open Database License (ODbL 1.0)</strong>. The bundled Paris quartier geometry is a derived and adapted offline dataset provided under ODbL 1.0 attribution and share-alike terms.</li>
+          <li><strong>London (Wards):</strong> Source: Office for National Statistics licensed under the <strong>Open Government Licence v3.0</strong> · Contains OS data © Crown copyright and database right 2026.</li>
+          <li><strong>New York City (Neighborhood Tabulation Areas):</strong> Data: NYC Department of City Planning · NYC Open Data.</li>
+          <li><strong>Toronto (Neighbourhoods):</strong> Contains information licensed under the <strong>Open Government Licence – Toronto</strong> (City of Toronto).</li>
+          <li><strong>Global Place Names:</strong> GeoNames (<a class="ext" href="https://www.geonames.org" rel="noopener noreferrer">geonames.org</a>), licensed under <strong>CC BY 4.0</strong> (modified: filtered and repackaged for offline use).</li>
+          <li><strong>Export Display Typeface:</strong> Cormorant Garamond, licensed under the <strong>SIL Open Font License 1.1</strong>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Warranty Disclaimer &amp; Updates</h2>
+        <p>WhereVia World is provided “as is” without warranty of any kind to the fullest extent permitted by applicable law. We may update these Terms of Service in future releases of the application.</p>
+      </section>
+
+      <section>
+        <h2>7. Contact</h2>
+        <p>Questions about these Terms or open-data licences may be directed to: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <!-- FRENCH -->
+    <article data-lang="fr">
+      <div class="meta">Application : WhereVia World (com.getwherevia.world) · En vigueur : 2026</div>
+
+      <section>
+        <h2>1. Acceptation et usage personnel</h2>
+        <p>En téléchargeant ou en utilisant WhereVia World, vous acceptez les présentes Conditions d’utilisation. WhereVia World est une application de carte de vie urbaine personnelle concédée pour un usage personnel et non commercial sur vos appareils.</p>
+      </section>
+
+      <section>
+        <h2>2. Avertissement — ni navigation, ni sécurité, ni preuve de présence</h2>
+        <p>WhereVia World n’est pas un service de navigation, d’urgence, de sécurité ni de certification de position. Une visite enregistrée reflète uniquement ce que le capteur de votre téléphone a signalé lors du check-in et ne constitue pas une preuve officielle ou juridique de présence.</p>
+      </section>
+
+      <section>
+        <h2>3. Vos enregistrements et affiches exportées</h2>
+        <p>Vos visites restent stockées sur votre téléphone sous votre contrôle. Lorsque vous exportez ou partagez une affiche, il vous appartient de choisir d’afficher ou non les noms de quartiers et les icônes d’activités ainsi que le cadre dans lequel vous partagez l’image.</p>
+        <p>Lorsque le pied de page d’une affiche exportée comporte une mention d’attribution de licence publique, vous acceptez de ne pas supprimer ni altérer ces mentions requises en cas de redistribution.</p>
+      </section>
+
+      <section>
+        <h2>4. Services tiers (Google Maps)</h2>
+        <p>WhereVia World intègre des fonctionnalités et contenus Google Maps pour le fond de carte interactif. En utilisant l’application, vous acceptez les <a class="ext" href="https://maps.google.com/help/terms_maps" rel="noopener noreferrer">Conditions supplémentaires de Google Maps/Google Earth</a> ainsi que les <a class="ext" href="https://policies.google.com/privacy" rel="noopener noreferrer">Règles de confidentialité de Google</a>.</p>
+      </section>
+
+      <section>
+        <h2>5. Données géographiques ouvertes et attributions</h2>
+        <p>WhereVia World embarque hors ligne des données géographiques et polices publiées sous licences ouvertes :</p>
+        <ul>
+          <li><strong>Paris (Quartiers) :</strong> Données © Ville de Paris, licence <strong>Open Database License (ODbL 1.0)</strong>. Le jeu de données intégré des quartiers parisiens est un jeu de données dérivé et adapté pour un usage hors ligne, redistribué dans le respect des clauses d’attribution et de partage à l’identique de la licence ODbL 1.0.</li>
+          <li><strong>Londres (Wards) :</strong> Source : Office for National Statistics sous licence <strong>Open Government Licence v3.0</strong> · Contains OS data © Crown copyright and database right 2026.</li>
+          <li><strong>New York (Neighborhood Tabulation Areas) :</strong> Données : NYC Department of City Planning · NYC Open Data.</li>
+          <li><strong>Toronto (Neighbourhoods) :</strong> Contains information licensed under the <strong>Open Government Licence – Toronto</strong> (City of Toronto).</li>
+          <li><strong>Noms de lieux mondiaux :</strong> GeoNames (<a class="ext" href="https://www.geonames.org" rel="noopener noreferrer">geonames.org</a>), licence <strong>CC BY 4.0</strong> (données adaptées : filtrées et reconditionnées pour un usage hors ligne).</li>
+          <li><strong>Police éditoriale d’export :</strong> Cormorant Garamond, licence <strong>SIL Open Font License 1.1</strong>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Exclusion de garantie et mises à jour</h2>
+        <p>WhereVia World est fournie « en l’état », sans garantie d’aucune sorte dans les limites permises par la loi applicable. Les présentes conditions peuvent être mises à jour lors de futures versions de l’application.</p>
+      </section>
+
+      <section>
+        <h2>7. Contact</h2>
+        <p>Pour toute question relative aux présentes conditions ou aux licences de données ouvertes : <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <footer>
+      <span>WhereVia World · com.getwherevia.world</span>
+      <a class="ext" id="link-privacy" href="privacy.html">
+        <span data-lang="en">Privacy Policy</span>
+        <span data-lang="fr">Politique de confidentialité</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var normalized = lang === 'fr' ? 'fr' : 'en';
+      document.documentElement.setAttribute('data-active-lang', normalized);
+      document.documentElement.setAttribute('lang', normalized);
+      document.getElementById('btn-en').classList.toggle('active', normalized === 'en');
+      document.getElementById('btn-fr').classList.toggle('active', normalized === 'fr');
+      document.getElementById('link-home').href = 'index.html?lang=' + normalized;
+      document.getElementById('link-privacy').href = 'privacy.html?lang=' + normalized;
+    }
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('lang');
+      var detected = q || ((navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      setLang(detected);
+    })();
+  </script>
+</body>
+</html>
