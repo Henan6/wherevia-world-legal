@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-active-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,6 +36,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 16px;
       margin-bottom: 42px;
       border-bottom: 1px solid var(--border);
@@ -62,6 +63,7 @@
       border-radius: 999px;
       padding: 3px;
       gap: 2px;
+      flex-wrap: wrap;
     }
     .lang-btn {
       border: 0;
@@ -70,7 +72,7 @@
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.06em;
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -174,11 +176,32 @@
       justify-content: space-between;
       gap: 8px;
     }
-    [data-lang="fr"] { display: none; }
-    html[data-active-lang="fr"] [data-lang="en"] { display: none; }
+    /* One language visible at a time: en, fr, ja, de, es, zh-Hans, zh-Hant. */
+    [data-lang] { display: none; }
+    html[data-active-lang="en"] [data-lang="en"] { display: block; }
     html[data-active-lang="fr"] [data-lang="fr"] { display: block; }
+    html[data-active-lang="ja"] [data-lang="ja"] { display: block; }
+    html[data-active-lang="de"] [data-lang="de"] { display: block; }
+    html[data-active-lang="es"] [data-lang="es"] { display: block; }
+    html[data-active-lang="zh-Hans"] [data-lang="zh-Hans"] { display: block; }
+    html[data-active-lang="zh-Hant"] [data-lang="zh-Hant"] { display: block; }
+    html[data-active-lang="en"] span[data-lang="en"],
+    html[data-active-lang="en"] a[data-lang="en"] { display: inline; }
     html[data-active-lang="fr"] span[data-lang="fr"],
     html[data-active-lang="fr"] a[data-lang="fr"] { display: inline; }
+    html[data-active-lang="ja"] span[data-lang="ja"],
+    html[data-active-lang="ja"] a[data-lang="ja"] { display: inline; }
+    html[data-active-lang="de"] span[data-lang="de"],
+    html[data-active-lang="de"] a[data-lang="de"] { display: inline; }
+    html[data-active-lang="es"] span[data-lang="es"],
+    html[data-active-lang="es"] a[data-lang="es"] { display: inline; }
+    html[data-active-lang="zh-Hans"] span[data-lang="zh-Hans"],
+    html[data-active-lang="zh-Hans"] a[data-lang="zh-Hans"] { display: inline; }
+    html[data-active-lang="zh-Hant"] span[data-lang="zh-Hant"],
+    html[data-active-lang="zh-Hant"] a[data-lang="zh-Hant"] { display: inline; }
+    html[data-active-lang="ja"] body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", Meiryo, "Segoe UI", sans-serif; }
+    html[data-active-lang="zh-Hans"] body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
+    html[data-active-lang="zh-Hant"] body { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Segoe UI", sans-serif; }
   </style>
 </head>
 <body>
@@ -189,11 +212,21 @@
         <h1 class="brand-title">
           <span data-lang="en">Legal &amp; Privacy</span>
           <span data-lang="fr">Mentions légales et confidentialité</span>
+          <span data-lang="ja">法的情報とプライバシー</span>
+          <span data-lang="de">Rechtliches &amp; Datenschutz</span>
+          <span data-lang="es">Aviso legal y privacidad</span>
+          <span data-lang="zh-Hans">法律信息与隐私</span>
+          <span data-lang="zh-Hant">法律資訊與隱私</span>
         </h1>
       </div>
       <div class="lang-switch" role="group" aria-label="Language">
         <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">EN</button>
         <button class="lang-btn" id="btn-fr" type="button" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" id="btn-ja" type="button" onclick="setLang('ja')">JA</button>
+        <button class="lang-btn" id="btn-de" type="button" onclick="setLang('de')">DE</button>
+        <button class="lang-btn" id="btn-es" type="button" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" id="btn-zh-Hans" type="button" onclick="setLang('zh-Hans')">简</button>
+        <button class="lang-btn" id="btn-zh-Hant" type="button" onclick="setLang('zh-Hant')">繁</button>
       </div>
     </header>
 
@@ -206,15 +239,55 @@
         <h2>Votre géographie urbaine personnelle, sur votre appareil.</h2>
         <p>WhereVia World transforme vos check-ins volontaires en cercles de vie personnels sur votre téléphone — sans compte utilisateur, sans suivi en arrière-plan et sans outil d’analyse tiers.</p>
       </div>
+      <div data-lang="ja">
+        <h2>あなた自身の都市地理を、端末の中で。</h2>
+        <p>WhereVia Worldは、あなたが自分の意思で行うチェックインを、スマートフォンの中で個人の生活圏に変えます。ユーザーアカウント、バックグラウンドでの追跡、第三者の分析ツールは一切ありません。</p>
+      </div>
+      <div data-lang="de">
+        <h2>Persönliche Stadtgeografie – direkt auf dem Gerät.</h2>
+        <p>WhereVia World verwandelt Ihre freiwilligen Check-ins auf Ihrem eigenen Telefon in persönliche Lebenskreise – ohne Benutzerkonten, ohne Hintergrund-Tracking und ohne Analysetools von Drittanbietern.</p>
+      </div>
+      <div data-lang="es">
+        <h2>Tu geografía urbana personal, en tu dispositivo.</h2>
+        <p>WhereVia World convierte tus check-ins voluntarios en círculos de vida personales en tu propio teléfono, sin cuentas de usuario, sin seguimiento en segundo plano y sin analítica de terceros.</p>
+      </div>
+      <div data-lang="zh-Hans">
+        <h2>属于你的城市地理，就在你的设备上。</h2>
+        <p>WhereVia World 会把你自愿的打卡，在你自己的手机上变成属于你的生活圈——没有用户账户，没有后台跟踪，也没有第三方分析工具。</p>
+      </div>
+      <div data-lang="zh-Hant">
+        <h2>屬於你的城市地理，就在你的裝置上。</h2>
+        <p>WhereVia World 會把你自願的打卡，在你自己的手機上變成屬於你的生活圈——沒有使用者帳號，沒有背景追蹤，也沒有第三方分析工具。</p>
+      </div>
       <div class="pill-list">
         <span class="pill" data-lang="en">One-shot foreground location</span>
         <span class="pill" data-lang="fr">Localisation ponctuelle au premier plan</span>
+        <span class="pill" data-lang="ja">前面表示中の一度だけの位置情報</span>
+        <span class="pill" data-lang="de">Einmaliger Standort im Vordergrund</span>
+        <span class="pill" data-lang="es">Ubicación puntual en primer plano</span>
+        <span class="pill" data-lang="zh-Hans">仅前台、仅一次定位</span>
+        <span class="pill" data-lang="zh-Hant">僅前景、僅一次定位</span>
         <span class="pill" data-lang="en">~50 m spatial cell (no exact GPS saved)</span>
         <span class="pill" data-lang="fr">Cellule ~50 m (GPS exact non conservé)</span>
+        <span class="pill" data-lang="ja">約50 m四方のセル（正確なGPSは保存しません）</span>
+        <span class="pill" data-lang="de">Zelle von ca. 50 m (keine exakten GPS-Daten gespeichert)</span>
+        <span class="pill" data-lang="es">Celda de ~50 m (no se guarda el GPS exacto)</span>
+        <span class="pill" data-lang="zh-Hans">约 50 米空间单元（不保存精确 GPS）</span>
+        <span class="pill" data-lang="zh-Hant">約 50 公尺空間單元（不儲存精確 GPS）</span>
         <span class="pill" data-lang="en">100% offline HD poster export</span>
         <span class="pill" data-lang="fr">Export d’affiche HD 100 % hors ligne</span>
+        <span class="pill" data-lang="ja">100%オフラインの高画質ポスター書き出し</span>
+        <span class="pill" data-lang="de">100 % Offline-HD-Posterexport</span>
+        <span class="pill" data-lang="es">Exportación de pósteres HD 100 % sin conexión</span>
+        <span class="pill" data-lang="zh-Hans">100% 离线高清海报导出</span>
+        <span class="pill" data-lang="zh-Hant">100% 離線高畫質海報匯出</span>
         <span class="pill" data-lang="en">Zero trackers</span>
         <span class="pill" data-lang="fr">Zéro traceur</span>
+        <span class="pill" data-lang="ja">トラッカーゼロ</span>
+        <span class="pill" data-lang="de">Keine Tracker</span>
+        <span class="pill" data-lang="es">Cero rastreadores</span>
+        <span class="pill" data-lang="zh-Hans">零跟踪器</span>
+        <span class="pill" data-lang="zh-Hant">零追蹤器</span>
       </div>
     </section>
 
@@ -222,18 +295,48 @@
       <a class="card" id="link-privacy" href="privacy.html">
         <span class="card-tag" data-lang="en">Privacy</span>
         <span class="card-tag" data-lang="fr">Confidentialité</span>
+        <span class="card-tag" data-lang="ja">プライバシー</span>
+        <span class="card-tag" data-lang="de">Datenschutz</span>
+        <span class="card-tag" data-lang="es">Privacidad</span>
+        <span class="card-tag" data-lang="zh-Hans">隐私</span>
+        <span class="card-tag" data-lang="zh-Hant">隱私</span>
         <h3 data-lang="en">Privacy Policy</h3>
         <h3 data-lang="fr">Politique de confidentialité</h3>
+        <h3 data-lang="ja">プライバシーポリシー</h3>
+        <h3 data-lang="de">Datenschutzerklärung</h3>
+        <h3 data-lang="es">Política de privacidad</h3>
+        <h3 data-lang="zh-Hans">隐私政策</h3>
+        <h3 data-lang="zh-Hant">隱私權政策</h3>
         <p data-lang="en">How WhereVia World handles one-shot check-in location, on-device storage, OS backups, Google Maps tiles, offline exports, and Photos permissions.</p>
         <p data-lang="fr">Comment WhereVia World gère la localisation ponctuelle, le stockage local, les sauvegardes système, les tuiles Google Maps, l’export hors ligne et l’accès Photos.</p>
+        <p data-lang="ja">WhereVia Worldが、チェックイン時に一度だけ取得する位置情報、端末内の保存、OSのバックアップ、Googleマップのタイル、オフライン書き出し、写真の権限をどう扱うかを説明します。</p>
+        <p data-lang="de">Wie WhereVia World die einmalige Check-in-Position, die Speicherung auf dem Gerät, Betriebssystem-Sicherungen, Google-Maps-Kacheln, Offline-Exporte und Fotoberechtigungen behandelt.</p>
+        <p data-lang="es">Cómo gestiona WhereVia World la ubicación puntual del check-in, el almacenamiento en el dispositivo, las copias del sistema, las teselas de Google Maps, las exportaciones sin conexión y los permisos de Fotos.</p>
+        <p data-lang="zh-Hans">WhereVia World 如何处理打卡时的一次性定位、设备端存储、系统备份、Google 地图瓦片、离线导出和照片权限。</p>
+        <p data-lang="zh-Hant">WhereVia World 如何處理打卡時的一次性定位、裝置端儲存、系統備份、Google 地圖圖磚、離線匯出與照片權限。</p>
       </a>
       <a class="card" id="link-terms" href="terms.html">
         <span class="card-tag" data-lang="en">Terms &amp; Licences</span>
         <span class="card-tag" data-lang="fr">Conditions et licences</span>
+        <span class="card-tag" data-lang="ja">規約とライセンス</span>
+        <span class="card-tag" data-lang="de">Bedingungen &amp; Lizenzen</span>
+        <span class="card-tag" data-lang="es">Términos y licencias</span>
+        <span class="card-tag" data-lang="zh-Hans">条款与许可</span>
+        <span class="card-tag" data-lang="zh-Hant">條款與授權</span>
         <h3 data-lang="en">Terms of Service</h3>
         <h3 data-lang="fr">Conditions d’utilisation</h3>
+        <h3 data-lang="ja">利用規約</h3>
+        <h3 data-lang="de">Nutzungsbedingungen</h3>
+        <h3 data-lang="es">Términos de servicio</h3>
+        <h3 data-lang="zh-Hans">服务条款</h3>
+        <h3 data-lang="zh-Hant">服務條款</h3>
         <p data-lang="en">Personal-use terms, non-navigation disclaimer, Google Maps terms, and full open geographic data attributions (Paris ODbL 1.0, ONS/OS 2026, NYC, Toronto, GeoNames).</p>
         <p data-lang="fr">Conditions d’usage personnel, avertissement hors navigation, conditions Google Maps et attributions complètes des données ouvertes (Paris ODbL 1.0, ONS/OS 2026, NYC, Toronto, GeoNames).</p>
+        <p data-lang="ja">個人利用の条件、ナビゲーション用途ではないことの免責、Googleマップの規約、オープンな地理データの出典表示一式（パリ ODbL 1.0、ONS/OS 2026、NYC、トロント、GeoNames）。</p>
+        <p data-lang="de">Bedingungen für die persönliche Nutzung, Haftungsausschluss (keine Navigation), Google-Maps-Bedingungen und vollständige Quellenangaben zu offenen Geodaten (Paris ODbL 1.0, ONS/OS 2026, NYC, Toronto, GeoNames).</p>
+        <p data-lang="es">Condiciones de uso personal, aviso de que no es navegación, condiciones de Google Maps y atribuciones completas de los datos geográficos abiertos (París ODbL 1.0, ONS/OS 2026, NYC, Toronto, GeoNames).</p>
+        <p data-lang="zh-Hans">个人使用条件、非导航免责声明、Google 地图条款，以及完整的开放地理数据署名（巴黎 ODbL 1.0、ONS/OS 2026、纽约、多伦多、GeoNames）。</p>
+        <p data-lang="zh-Hant">個人使用條件、非導航免責聲明、Google 地圖條款，以及完整的開放地理資料出處標示（巴黎 ODbL 1.0、ONS/OS 2026、紐約、多倫多、GeoNames）。</p>
       </a>
     </nav>
 
@@ -246,30 +349,70 @@
         <h3>Contact</h3>
         <p>Pour toute question relative à la confidentialité, aux licences de données ou aux mentions légales de WhereVia World : <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
       </div>
+      <div data-lang="ja">
+        <h3>お問い合わせ</h3>
+        <p>WhereVia Worldのプライバシー、データライセンス、法的事項に関するお問い合わせは、次の宛先までご連絡ください：<strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </div>
+      <div data-lang="de">
+        <h3>Kontakt</h3>
+        <p>Bei Fragen zu Datenschutz, Datenlizenzen oder rechtlichen Angelegenheiten von WhereVia World wenden Sie sich bitte an: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </div>
+      <div data-lang="es">
+        <h3>Contacto</h3>
+        <p>Para consultas sobre privacidad, licencias de datos o asuntos legales de WhereVia World, escribe a: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </div>
+      <div data-lang="zh-Hans">
+        <h3>联系我们</h3>
+        <p>如对 WhereVia World 的隐私、数据许可或法律事务有任何疑问，请联系：<strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </div>
+      <div data-lang="zh-Hant">
+        <h3>聯絡我們</h3>
+        <p>如對 WhereVia World 的隱私、資料授權或法律事務有任何疑問，請聯絡：<strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </div>
     </section>
 
     <footer>
       <span>WhereVia World · com.getwherevia.world</span>
       <span data-lang="en">Static page · Zero cookies · Zero trackers</span>
       <span data-lang="fr">Page statique · Zéro cookie · Zéro traceur</span>
+      <span data-lang="ja">静的ページ · Cookieなし · トラッカーなし</span>
+      <span data-lang="de">Statische Seite · Keine Cookies · Keine Tracker</span>
+      <span data-lang="es">Página estática · Sin cookies · Sin rastreadores</span>
+      <span data-lang="zh-Hans">静态页面 · 无 Cookie · 无跟踪器</span>
+      <span data-lang="zh-Hant">靜態頁面 · 無 Cookie · 無追蹤器</span>
     </footer>
   </div>
 
   <script>
+    var LANGS = ["en","fr","ja","de","es","zh-Hans","zh-Hant"];
+    var LINKS = {"link-privacy":"privacy.html","link-terms":"terms.html"};
+    // The first supported language of a tag: Chinese follows its script, and
+    // otherwise its region (TW, HK and MO are Traditional).
+    function match(tag) {
+      var lower = String(tag || '').toLowerCase().replace(/_/g, '-');
+      var base = lower.split('-')[0];
+      if (base === 'zh') {
+        return /hant|-tw|-hk|-mo/.test(lower) ? 'zh-Hant' : 'zh-Hans';
+      }
+      return LANGS.indexOf(base) >= 0 ? base : null;
+    }
     function setLang(lang) {
-      var normalized = lang === 'fr' ? 'fr' : 'en';
+      var normalized = match(lang) || 'en';
       document.documentElement.setAttribute('data-active-lang', normalized);
       document.documentElement.setAttribute('lang', normalized);
-      document.getElementById('btn-en').classList.toggle('active', normalized === 'en');
-      document.getElementById('btn-fr').classList.toggle('active', normalized === 'fr');
-      document.getElementById('link-privacy').href = 'privacy.html?lang=' + normalized;
-      document.getElementById('link-terms').href = 'terms.html?lang=' + normalized;
+      LANGS.forEach(function (l) {
+        document.getElementById('btn-' + l).classList.toggle('active', l === normalized);
+      });
+      Object.keys(LINKS).forEach(function (id) {
+        document.getElementById(id).href = LINKS[id] + '?lang=' + normalized;
+      });
     }
     (function () {
       var params = new URLSearchParams(window.location.search);
-      var q = params.get('lang');
-      var detected = q || ((navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
-      setLang(detected);
+      var detected = match(params.get('lang'));
+      var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; !detected && i < list.length; i++) detected = match(list[i]);
+      setLang(detected || 'en');
     })();
   </script>
 </body>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-active-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,6 +34,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 16px;
       margin-bottom: 32px;
       border-bottom: 1px solid var(--border);
@@ -60,7 +61,7 @@
       border-radius: 999px;
       padding: 3px;
       gap: 2px;
-      flex-shrink: 0;
+      flex-wrap: wrap;
     }
     .lang-btn {
       border: 0;
@@ -69,7 +70,7 @@
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.06em;
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -120,11 +121,32 @@
       justify-content: space-between;
       gap: 8px;
     }
-    [data-lang="fr"] { display: none; }
-    html[data-active-lang="fr"] [data-lang="en"] { display: none; }
+    /* One language visible at a time: en, fr, ja, de, es, zh-Hans, zh-Hant. */
+    [data-lang] { display: none; }
+    html[data-active-lang="en"] [data-lang="en"] { display: block; }
     html[data-active-lang="fr"] [data-lang="fr"] { display: block; }
+    html[data-active-lang="ja"] [data-lang="ja"] { display: block; }
+    html[data-active-lang="de"] [data-lang="de"] { display: block; }
+    html[data-active-lang="es"] [data-lang="es"] { display: block; }
+    html[data-active-lang="zh-Hans"] [data-lang="zh-Hans"] { display: block; }
+    html[data-active-lang="zh-Hant"] [data-lang="zh-Hant"] { display: block; }
+    html[data-active-lang="en"] span[data-lang="en"],
+    html[data-active-lang="en"] a[data-lang="en"] { display: inline; }
     html[data-active-lang="fr"] span[data-lang="fr"],
     html[data-active-lang="fr"] a[data-lang="fr"] { display: inline; }
+    html[data-active-lang="ja"] span[data-lang="ja"],
+    html[data-active-lang="ja"] a[data-lang="ja"] { display: inline; }
+    html[data-active-lang="de"] span[data-lang="de"],
+    html[data-active-lang="de"] a[data-lang="de"] { display: inline; }
+    html[data-active-lang="es"] span[data-lang="es"],
+    html[data-active-lang="es"] a[data-lang="es"] { display: inline; }
+    html[data-active-lang="zh-Hans"] span[data-lang="zh-Hans"],
+    html[data-active-lang="zh-Hans"] a[data-lang="zh-Hans"] { display: inline; }
+    html[data-active-lang="zh-Hant"] span[data-lang="zh-Hant"],
+    html[data-active-lang="zh-Hant"] a[data-lang="zh-Hant"] { display: inline; }
+    html[data-active-lang="ja"] body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", Meiryo, "Segoe UI", sans-serif; }
+    html[data-active-lang="zh-Hans"] body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
+    html[data-active-lang="zh-Hant"] body { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Segoe UI", sans-serif; }
   </style>
 </head>
 <body>
@@ -134,15 +156,30 @@
         <a class="back-link" id="link-home" href="index.html">
           <span data-lang="en">&larr; WhereVia World Legal</span>
           <span data-lang="fr">&larr; Mentions légales WhereVia World</span>
+          <span data-lang="ja">&larr; WhereVia World 法的情報</span>
+          <span data-lang="de">&larr; WhereVia World Rechtliches</span>
+          <span data-lang="es">&larr; WhereVia World Legal</span>
+          <span data-lang="zh-Hans">&larr; WhereVia World 法律信息</span>
+          <span data-lang="zh-Hant">&larr; WhereVia World 法律資訊</span>
         </a>
         <h1>
           <span data-lang="en">Privacy Policy</span>
           <span data-lang="fr">Politique de confidentialité</span>
+          <span data-lang="ja">プライバシーポリシー</span>
+          <span data-lang="de">Datenschutzerklärung</span>
+          <span data-lang="es">Política de privacidad</span>
+          <span data-lang="zh-Hans">隐私政策</span>
+          <span data-lang="zh-Hant">隱私權政策</span>
         </h1>
       </div>
       <div class="lang-switch" role="group" aria-label="Language">
         <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">EN</button>
         <button class="lang-btn" id="btn-fr" type="button" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" id="btn-ja" type="button" onclick="setLang('ja')">JA</button>
+        <button class="lang-btn" id="btn-de" type="button" onclick="setLang('de')">DE</button>
+        <button class="lang-btn" id="btn-es" type="button" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" id="btn-zh-Hans" type="button" onclick="setLang('zh-Hans')">简</button>
+        <button class="lang-btn" id="btn-zh-Hant" type="button" onclick="setLang('zh-Hant')">繁</button>
       </div>
     </header>
 
@@ -248,30 +285,270 @@
       </section>
     </article>
 
+    <!-- ja -->
+    <article data-lang="ja" lang="ja">
+      <div class="meta">アプリ：WhereVia World（com.getwherevia.world）· 施行：2026年</div>
+
+      <section>
+        <h2>1. 概要</h2>
+        <p>WhereVia Worldは、プライバシーを第一に考えた個人向けの都市ライフマップです。ユーザーアカウントは不要で、広告や分析のSDKも組み込まれておらず、アプリをまたいだ追跡も行いません。</p>
+      </section>
+
+      <section>
+        <h2>2. 位置情報（フォアグラウンドで一度だけ）</h2>
+        <p>WhereVia Worldは、「チェックイン」をタップしたときだけ、位置情報を一度読み取ります。バックグラウンドでの位置情報の追跡は行いません。</p>
+        <p>正確なGPS座標は訪問記録に保存されません。位置は端末上で約50 m四方のH3空間セルに変換され、都市名と、公式境界が同梱されている場合はエリア名とともに記録されます。</p>
+      </section>
+
+      <section>
+        <h2>3. 端末内の保存とOSのバックアップ</h2>
+        <p>あなたの訪問記録、言語設定、各種設定は、スマートフォン内に保存されます。WhereVia Worldは訪問履歴をWhereViaのサーバーへアップロードしません。</p>
+        <p>スマートフォンでOSのバックアップ（iCloudバックアップやAndroidバックアップなど）が有効な場合、端末の設定に応じて、アプリのローカルファイルがそのバックアップに含まれることがあります。削除した訪問記録は、次に変更するまでアプリ内の安全コピーに、また古い端末バックアップが置き換えられるまでそちらに残ることがあります。</p>
+      </section>
+
+      <section>
+        <h2>4. ベースマップ（Googleマップ）</h2>
+        <p>対話型のマップ画面には、Googleマップのベースマップタイルが表示されます。マップを表示すると、Googleのプライバシーポリシー（policies.google.com/privacy）およびGoogle Maps/Google Earth追加利用規約（maps.google.com/help/terms_maps）に従って、Googleへタイルのリクエストが送信されます。</p>
+        <p>都市名とエリア名の判定は、同梱のオープンな地理データを用いて、すべてお使いのスマートフォン上でオフラインで行われます。</p>
+      </section>
+
+      <section>
+        <h2>5. オフラインでのポスター書き出しと写真の権限</h2>
+        <p>書き出したライフマップのポスターは、Googleマップやネットワーク通信を使わず、端末上で完全にオフラインで生成されます。書き出したPNGファイルにはEXIFやGPSのメタデータが一切含まれず、個人的なメモや手入力した場所の名前も含まれません。</p>
+        <p>iOSでは、保存に追加のみの写真権限（NSPhotoLibraryAddUsageDescription）を使い、既存の写真を読み取ることはありません。Android 10以降（API 29以降）では、従来のストレージ権限を要求せず、スコープ付きMediaStore経由で保存します。共有には、自動的に削除される一時的なローカルキャッシュファイルを使用します。</p>
+      </section>
+
+      <section>
+        <h2>6. データの管理</h2>
+        <p>履歴からいつでも訪問記録を編集または削除できます。端末の設定で位置情報や写真の権限を取り消したり、アプリをアンインストールしてローカルの記録をすべて削除したりすることもできます。</p>
+      </section>
+
+      <section>
+        <h2>7. お問い合わせ</h2>
+        <p>このプライバシーポリシーに関するご質問は、次の宛先までご連絡ください：<strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <!-- de -->
+    <article data-lang="de" lang="de">
+      <div class="meta">Anwendung: WhereVia World (com.getwherevia.world) · Gültig ab: 2026</div>
+
+      <section>
+        <h2>1. Überblick</h2>
+        <p>WhereVia World ist eine datenschutzorientierte persönliche Lebenskarte Ihrer Stadt. Es ist kein Benutzerkonto erforderlich, es sind keine Werbe- oder Analyse-SDKs eingebunden, und die App führt kein App-übergreifendes Tracking durch.</p>
+      </section>
+
+      <section>
+        <h2>2. Standort (Vordergrund, nur einmalig)</h2>
+        <p>WhereVia World liest Ihren Standort nur einmal, und zwar wenn Sie auf „Check-in“ tippen. Es gibt kein Standort-Tracking im Hintergrund.</p>
+        <p>Ihre genauen GPS-Koordinaten werden nicht in Besuchseinträgen gespeichert: Ihre Position wird auf dem Gerät in eine H3-Rasterzelle von etwa 50 m Größe umgerechnet und mit dem Stadtnamen sowie – sofern geprüfte offizielle Grenzen enthalten sind – dem Gebietsnamen verknüpft.</p>
+      </section>
+
+      <section>
+        <h2>3. Speicherung auf dem Gerät &amp; Betriebssystem-Sicherungen</h2>
+        <p>Ihre Besuche, Ihre Spracheinstellung und Ihre Einstellungen werden lokal auf Ihrem Telefon gespeichert. WhereVia World lädt Ihren Besuchsverlauf nicht auf einen WhereVia-Server hoch.</p>
+        <p>Ist die Gerätesicherung des Betriebssystems auf Ihrem Telefon aktiviert (z. B. iCloud-Backup oder Android-Backup), können diese Sicherungen je nach Ihren Geräteeinstellungen lokale App-Dateien enthalten. Ein gelöschter Besuch kann bis zu Ihrer nächsten Änderung in der lokalen Sicherheitskopie der App und in einer älteren Gerätesicherung bis zu deren Ersetzung erhalten bleiben.</p>
+      </section>
+
+      <section>
+        <h2>4. Basiskarte (Google Maps)</h2>
+        <p>Der interaktive Kartenbildschirm zeigt Kartenkacheln von Google Maps an. Das Anzeigen der Karte sendet Kachelanfragen an Google; es gelten die Datenschutzerklärung von Google (policies.google.com/privacy) und die Zusätzlichen Nutzungsbedingungen von Google Maps/Google Earth (maps.google.com/help/terms_maps).</p>
+        <p>Die Benennung von Städten und Gebieten erfolgt vollständig offline auf Ihrem Telefon anhand mitgelieferter offener Geodaten.</p>
+      </section>
+
+      <section>
+        <h2>5. Offline-Posterexport &amp; Fotozugriff</h2>
+        <p>Exportierte Lebenskarten-Poster werden zu 100 % offline auf Ihrem Gerät erzeugt, ohne Google Maps und ohne Netzwerkanfragen. Exportierte PNG-Dateien enthalten keinerlei EXIF- oder GPS-Metadaten und niemals Ihre persönlichen Notizen oder manuell eingegebene Ortsnamen.</p>
+        <p>Unter iOS nutzt das Speichern die reine Hinzufügen-Berechtigung für Fotos (NSPhotoLibraryAddUsageDescription) und liest niemals Ihre vorhandenen Fotos. Unter Android 10+ (API 29+) wird über den zugriffsbeschränkten MediaStore gespeichert, ohne ältere Speicherberechtigungen anzufordern. Das Teilen nutzt eine temporäre lokale Cache-Datei, die automatisch bereinigt wird.</p>
+      </section>
+
+      <section>
+        <h2>6. Ihre Kontrolle über die Daten</h2>
+        <p>Sie können jeden Besuch jederzeit im Verlauf bearbeiten oder löschen, Standort- oder Fotoberechtigungen in den Geräteeinstellungen widerrufen oder alle lokalen Einträge durch Deinstallieren der App entfernen.</p>
+      </section>
+
+      <section>
+        <h2>7. Kontakt</h2>
+        <p>Bei Fragen zu dieser Datenschutzerklärung wenden Sie sich bitte an: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <!-- es -->
+    <article data-lang="es" lang="es">
+      <div class="meta">Aplicación: WhereVia World (com.getwherevia.world) · En vigor: 2026</div>
+
+      <section>
+        <h2>1. Resumen</h2>
+        <p>WhereVia World es un mapa de vida urbana personal que prioriza la privacidad. No se necesita cuenta de usuario, no incluye ningún SDK de publicidad ni de analítica, y la app no realiza seguimiento entre aplicaciones.</p>
+      </section>
+
+      <section>
+        <h2>2. Ubicación (primer plano, solo una vez)</h2>
+        <p>WhereVia World lee tu ubicación una sola vez, únicamente cuando pulsas Check-in. No hay seguimiento de ubicación en segundo plano.</p>
+        <p>Tus coordenadas GPS exactas no se guardan en los registros de visitas: tu posición se convierte en el propio dispositivo en una celda espacial H3 de unos 50 m, junto con el nombre de la ciudad y, cuando se incluyen límites oficiales verificados, el nombre de la zona.</p>
+      </section>
+
+      <section>
+        <h2>3. Almacenamiento en el dispositivo y copias del sistema</h2>
+        <p>Tus visitas, tu preferencia de idioma y tus ajustes se guardan localmente en tu teléfono. WhereVia World no sube tu historial de visitas a ningún servidor de WhereVia.</p>
+        <p>Si la copia de seguridad del sistema operativo está activada en tu teléfono (como iCloud o la copia de Android), esas copias pueden incluir archivos locales de la app según los ajustes de tu dispositivo. Una visita eliminada puede permanecer en la copia de seguridad local de la app hasta tu próximo cambio, y en una copia anterior del dispositivo hasta que se reemplace.</p>
+      </section>
+
+      <section>
+        <h2>4. Mapa base (Google Maps)</h2>
+        <p>La pantalla del mapa interactivo muestra teselas del mapa base de Google Maps. Mostrar el mapa envía solicitudes de teselas a Google, sujetas a la Política de Privacidad de Google (policies.google.com/privacy) y a las Condiciones del Servicio Adicionales de Google Maps/Google Earth (maps.google.com/help/terms_maps).</p>
+        <p>Los nombres de ciudades y zonas se determinan por completo sin conexión en tu teléfono, con datos geográficos abiertos incluidos en la app.</p>
+      </section>
+
+      <section>
+        <h2>5. Exportación de pósteres sin conexión y permiso de Fotos</h2>
+        <p>Los pósteres del mapa de vida exportados se generan al 100 % sin conexión en tu dispositivo, sin Google Maps ni solicitudes de red. Los archivos PNG exportados no contienen metadatos EXIF ni GPS, y nunca incluyen tus notas personales ni los nombres de lugares escritos a mano.</p>
+        <p>En iOS, guardar usa el permiso de Fotos de solo añadir (NSPhotoLibraryAddUsageDescription) y nunca lee tus fotos existentes. En Android 10+ (API 29+), guardar escribe mediante MediaStore con ámbito, sin pedir permisos de almacenamiento heredados. Compartir usa un archivo temporal en caché local que se limpia automáticamente.</p>
+      </section>
+
+      <section>
+        <h2>6. Tu control sobre los datos</h2>
+        <p>Puedes editar o eliminar cualquier visita en cualquier momento en el Historial, revocar los permisos de ubicación o de Fotos en los ajustes de tu dispositivo, o borrar todos los registros locales desinstalando la app.</p>
+      </section>
+
+      <section>
+        <h2>7. Contacto</h2>
+        <p>Si tienes preguntas sobre esta Política de privacidad, escribe a: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <!-- zh-Hans -->
+    <article data-lang="zh-Hans" lang="zh-Hans">
+      <div class="meta">应用：WhereVia World（com.getwherevia.world）· 生效：2026 年</div>
+
+      <section>
+        <h2>1. 概述</h2>
+        <p>WhereVia World 是一款以隐私为先的个人城市生活地图。无需用户账户，未嵌入任何广告或分析 SDK，也不会进行跨应用跟踪。</p>
+      </section>
+
+      <section>
+        <h2>2. 定位（仅前台，仅一次）</h2>
+        <p>WhereVia World 只会在你点按“打卡”时读取一次你的位置，不会进行后台定位跟踪。</p>
+        <p>你的精确 GPS 坐标不会保存在访问记录中：你的位置会在设备上转换为约 50 米见方的 H3 空间单元，并与城市名称配对；若内置了经核实的官方边界，还会配上区域名称。</p>
+      </section>
+
+      <section>
+        <h2>3. 设备端存储与系统备份</h2>
+        <p>你的访问记录、语言偏好和设置都存储在你的手机本地。WhereVia World 不会把你的访问历史上传到 WhereVia 的服务器。</p>
+        <p>如果你的手机开启了操作系统的设备备份（例如 iCloud 备份或 Android 备份），这些系统备份可能会根据你的设备设置包含应用的本地文件。已删除的访问记录可能会保留在应用的本地安全副本中，直到你下次修改；也可能保留在较早的设备备份中，直到该备份被替换。</p>
+      </section>
+
+      <section>
+        <h2>4. 底图（Google 地图）</h2>
+        <p>交互式地图界面显示来自 Google 地图的底图瓦片。显示地图会向 Google 发送瓦片请求，并适用《Google 隐私权政策》（policies.google.com/privacy）和《Google 地图/Google 地球附加服务条款》（maps.google.com/help/terms_maps）。</p>
+        <p>城市和区域名称的识别完全在你的手机上离线完成，使用的是内置的开放地理数据。</p>
+      </section>
+
+      <section>
+        <h2>5. 离线海报导出与照片权限</h2>
+        <p>导出的生活地图海报完全在你的设备上离线生成，不使用 Google 地图，也不发起网络请求。导出的 PNG 文件不含任何 EXIF 或 GPS 元数据，也绝不包含你的个人备注或手动输入的地点名称。</p>
+        <p>在 iOS 上，保存使用仅添加照片的权限（NSPhotoLibraryAddUsageDescription），绝不读取你已有的照片。在 Android 10 及以上（API 29+），保存通过受限范围的 MediaStore 写入，无需申请旧版存储权限。分享使用会被自动清理的本地临时缓存文件。</p>
+      </section>
+
+      <section>
+        <h2>6. 你对数据的掌控</h2>
+        <p>你可以随时在“历史”中编辑或删除任何一次访问，在设备设置中撤销定位或照片权限，或卸载应用以清除所有本地记录。</p>
+      </section>
+
+      <section>
+        <h2>7. 联系我们</h2>
+        <p>如对本隐私政策有任何疑问，请联系：<strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <!-- zh-Hant -->
+    <article data-lang="zh-Hant" lang="zh-Hant">
+      <div class="meta">應用程式：WhereVia World（com.getwherevia.world）· 生效：2026 年</div>
+
+      <section>
+        <h2>1. 概述</h2>
+        <p>WhereVia World 是一款以隱私為先的個人城市生活地圖。無需使用者帳號，未內嵌任何廣告或分析 SDK，也不會進行跨 App 追蹤。</p>
+      </section>
+
+      <section>
+        <h2>2. 定位（僅前景，僅一次）</h2>
+        <p>WhereVia World 只會在你點按「打卡」時讀取一次你的位置，不會進行背景定位追蹤。</p>
+        <p>你的精確 GPS 座標不會儲存在造訪記錄中：你的位置會在裝置上轉換為約 50 公尺見方的 H3 空間單元，並與城市名稱配對；若內建了經核實的官方邊界，還會配上區域名稱。</p>
+      </section>
+
+      <section>
+        <h2>3. 裝置端儲存與系統備份</h2>
+        <p>你的造訪記錄、語言偏好與設定都儲存在你的手機本機。WhereVia World 不會把你的造訪歷史上傳到 WhereVia 的伺服器。</p>
+        <p>如果你的手機開啟了作業系統的裝置備份（例如 iCloud 備份或 Android 備份），這些系統備份可能會依你的裝置設定包含 App 的本機檔案。已刪除的造訪記錄可能會保留在 App 的本機安全副本中，直到你下次修改；也可能保留在較早的裝置備份中，直到該備份被取代。</p>
+      </section>
+
+      <section>
+        <h2>4. 底圖（Google 地圖）</h2>
+        <p>互動式地圖畫面顯示來自 Google 地圖的底圖圖磚。顯示地圖會向 Google 傳送圖磚請求，並適用《Google 隱私權政策》（policies.google.com/privacy）及《Google 地圖／Google 地球附加服務條款》（maps.google.com/help/terms_maps）。</p>
+        <p>城市與區域名稱的辨識完全在你的手機上離線完成，使用的是內建的開放地理資料。</p>
+      </section>
+
+      <section>
+        <h2>5. 離線海報匯出與照片權限</h2>
+        <p>匯出的生活地圖海報完全在你的裝置上離線產生，不使用 Google 地圖，也不發出網路請求。匯出的 PNG 檔案不含任何 EXIF 或 GPS 中繼資料，也絕不包含你的個人備註或手動輸入的地點名稱。</p>
+        <p>在 iOS 上，儲存使用僅新增照片的權限（NSPhotoLibraryAddUsageDescription），絕不讀取你現有的照片。在 Android 10 以上（API 29+），儲存透過受限範圍的 MediaStore 寫入，無需申請舊版儲存權限。分享使用會被自動清理的本機暫存檔案。</p>
+      </section>
+
+      <section>
+        <h2>6. 你對資料的掌控</h2>
+        <p>你可以隨時在「歷史」中編輯或刪除任何一次造訪，在裝置設定中撤銷定位或照片權限，或解除安裝 App 以清除所有本機記錄。</p>
+      </section>
+
+      <section>
+        <h2>7. 聯絡我們</h2>
+        <p>如對本隱私權政策有任何疑問，請聯絡：<strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
     <footer>
       <span>WhereVia World · com.getwherevia.world</span>
       <a class="ext" id="link-terms" href="terms.html">
         <span data-lang="en">Terms of Service</span>
         <span data-lang="fr">Conditions d’utilisation</span>
+        <span data-lang="ja">利用規約</span>
+        <span data-lang="de">Nutzungsbedingungen</span>
+        <span data-lang="es">Términos de servicio</span>
+        <span data-lang="zh-Hans">服务条款</span>
+        <span data-lang="zh-Hant">服務條款</span>
       </a>
     </footer>
   </div>
 
   <script>
+    var LANGS = ["en","fr","ja","de","es","zh-Hans","zh-Hant"];
+    var LINKS = {"link-home":"index.html","link-terms":"terms.html"};
+    // The first supported language of a tag: Chinese follows its script, and
+    // otherwise its region (TW, HK and MO are Traditional).
+    function match(tag) {
+      var lower = String(tag || '').toLowerCase().replace(/_/g, '-');
+      var base = lower.split('-')[0];
+      if (base === 'zh') {
+        return /hant|-tw|-hk|-mo/.test(lower) ? 'zh-Hant' : 'zh-Hans';
+      }
+      return LANGS.indexOf(base) >= 0 ? base : null;
+    }
     function setLang(lang) {
-      var normalized = lang === 'fr' ? 'fr' : 'en';
+      var normalized = match(lang) || 'en';
       document.documentElement.setAttribute('data-active-lang', normalized);
       document.documentElement.setAttribute('lang', normalized);
-      document.getElementById('btn-en').classList.toggle('active', normalized === 'en');
-      document.getElementById('btn-fr').classList.toggle('active', normalized === 'fr');
-      document.getElementById('link-home').href = 'index.html?lang=' + normalized;
-      document.getElementById('link-terms').href = 'terms.html?lang=' + normalized;
+      LANGS.forEach(function (l) {
+        document.getElementById('btn-' + l).classList.toggle('active', l === normalized);
+      });
+      Object.keys(LINKS).forEach(function (id) {
+        document.getElementById(id).href = LINKS[id] + '?lang=' + normalized;
+      });
     }
     (function () {
       var params = new URLSearchParams(window.location.search);
-      var q = params.get('lang');
-      var detected = q || ((navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
-      setLang(detected);
+      var detected = match(params.get('lang'));
+      var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; !detected && i < list.length; i++) detected = match(list[i]);
+      setLang(detected || 'en');
     })();
   </script>
 </body>
