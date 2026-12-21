@@ -60,10 +60,11 @@
       display: inline-flex;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 999px;
+      border-radius: 18px;
       padding: 3px;
       gap: 2px;
       flex-wrap: wrap;
+      max-width: 100%;
     }
     .lang-btn {
       border: 0;
@@ -176,13 +177,16 @@
       justify-content: space-between;
       gap: 8px;
     }
-    /* One language visible at a time: en, fr, ja, de, es, zh-Hans, zh-Hant. */
+    /* One language visible at a time: en, fr, ja, de, es, ko, pt, it, zh-Hans, zh-Hant. */
     [data-lang] { display: none; }
     html[data-active-lang="en"] [data-lang="en"] { display: block; }
     html[data-active-lang="fr"] [data-lang="fr"] { display: block; }
     html[data-active-lang="ja"] [data-lang="ja"] { display: block; }
     html[data-active-lang="de"] [data-lang="de"] { display: block; }
     html[data-active-lang="es"] [data-lang="es"] { display: block; }
+    html[data-active-lang="ko"] [data-lang="ko"] { display: block; }
+    html[data-active-lang="pt"] [data-lang="pt"] { display: block; }
+    html[data-active-lang="it"] [data-lang="it"] { display: block; }
     html[data-active-lang="zh-Hans"] [data-lang="zh-Hans"] { display: block; }
     html[data-active-lang="zh-Hant"] [data-lang="zh-Hant"] { display: block; }
     html[data-active-lang="en"] span[data-lang="en"],
@@ -195,10 +199,17 @@
     html[data-active-lang="de"] a[data-lang="de"] { display: inline; }
     html[data-active-lang="es"] span[data-lang="es"],
     html[data-active-lang="es"] a[data-lang="es"] { display: inline; }
+    html[data-active-lang="ko"] span[data-lang="ko"],
+    html[data-active-lang="ko"] a[data-lang="ko"] { display: inline; }
+    html[data-active-lang="pt"] span[data-lang="pt"],
+    html[data-active-lang="pt"] a[data-lang="pt"] { display: inline; }
+    html[data-active-lang="it"] span[data-lang="it"],
+    html[data-active-lang="it"] a[data-lang="it"] { display: inline; }
     html[data-active-lang="zh-Hans"] span[data-lang="zh-Hans"],
     html[data-active-lang="zh-Hans"] a[data-lang="zh-Hans"] { display: inline; }
     html[data-active-lang="zh-Hant"] span[data-lang="zh-Hant"],
     html[data-active-lang="zh-Hant"] a[data-lang="zh-Hant"] { display: inline; }
+    html[data-active-lang="ko"] body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif; }
     html[data-active-lang="ja"] body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", Meiryo, "Segoe UI", sans-serif; }
     html[data-active-lang="zh-Hans"] body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
     html[data-active-lang="zh-Hant"] body { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Segoe UI", sans-serif; }
@@ -215,6 +226,9 @@
           <span data-lang="ja">法的情報とプライバシー</span>
           <span data-lang="de">Rechtliches &amp; Datenschutz</span>
           <span data-lang="es">Aviso legal y privacidad</span>
+          <span data-lang="ko">법적 고지 및 개인정보</span>
+          <span data-lang="pt">Aspectos legais e privacidade</span>
+          <span data-lang="it">Note legali e privacy</span>
           <span data-lang="zh-Hans">法律信息与隐私</span>
           <span data-lang="zh-Hant">法律資訊與隱私</span>
         </h1>
@@ -225,6 +239,9 @@
         <button class="lang-btn" id="btn-ja" type="button" onclick="setLang('ja')">JA</button>
         <button class="lang-btn" id="btn-de" type="button" onclick="setLang('de')">DE</button>
         <button class="lang-btn" id="btn-es" type="button" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" id="btn-ko" type="button" onclick="setLang('ko')">KO</button>
+        <button class="lang-btn" id="btn-pt" type="button" onclick="setLang('pt')">PT</button>
+        <button class="lang-btn" id="btn-it" type="button" onclick="setLang('it')">IT</button>
         <button class="lang-btn" id="btn-zh-Hans" type="button" onclick="setLang('zh-Hans')">简</button>
         <button class="lang-btn" id="btn-zh-Hant" type="button" onclick="setLang('zh-Hant')">繁</button>
       </div>
@@ -251,6 +268,18 @@
         <h2>Tu geografía urbana personal, en tu dispositivo.</h2>
         <p>WhereVia World convierte tus check-ins voluntarios en círculos de vida personales en tu propio teléfono, sin cuentas de usuario, sin seguimiento en segundo plano y sin analítica de terceros.</p>
       </div>
+      <div data-lang="ko">
+        <h2>나만의 도시 지리를, 기기 안에서.</h2>
+        <p>WhereVia World는 자발적인 체크인을 내 휴대폰 안에서 나만의 생활 반경으로 바꿔 줘요. 사용자 계정도, 백그라운드 추적도, 외부 분석 도구도 없어요.</p>
+      </div>
+      <div data-lang="pt">
+        <h2>Sua geografia urbana pessoal, no próprio dispositivo.</h2>
+        <p>O WhereVia World transforma seus check-ins voluntários em círculos de vida pessoais no seu próprio dispositivo — sem contas de usuário, sem rastreamento em segundo plano e sem análises de terceiros.</p>
+      </div>
+      <div data-lang="it">
+        <h2>La tua geografia urbana personale, sul tuo dispositivo.</h2>
+        <p>WhereVia World trasforma i tuoi check-in volontari in cerchi di vita personali sul tuo dispositivo, senza account utente, senza rilevamento in background e senza analisi di terze parti.</p>
+      </div>
       <div data-lang="zh-Hans">
         <h2>属于你的城市地理，就在你的设备上。</h2>
         <p>WhereVia World 会把你自愿的打卡，在你自己的手机上变成属于你的生活圈——没有用户账户，没有后台跟踪，也没有第三方分析工具。</p>
@@ -265,6 +294,9 @@
         <span class="pill" data-lang="ja">前面表示中の一度だけの位置情報</span>
         <span class="pill" data-lang="de">Einmaliger Standort im Vordergrund</span>
         <span class="pill" data-lang="es">Ubicación puntual en primer plano</span>
+        <span class="pill" data-lang="ko">포그라운드에서 한 번만 위치 사용</span>
+        <span class="pill" data-lang="pt">Localização pontual em primeiro plano</span>
+        <span class="pill" data-lang="it">Posizione una tantum in primo piano</span>
         <span class="pill" data-lang="zh-Hans">仅前台、仅一次定位</span>
         <span class="pill" data-lang="zh-Hant">僅前景、僅一次定位</span>
         <span class="pill" data-lang="en">~50 m spatial cell (no exact GPS saved)</span>
@@ -272,6 +304,9 @@
         <span class="pill" data-lang="ja">約50 m四方のセル（正確なGPSは保存しません）</span>
         <span class="pill" data-lang="de">Zelle von ca. 50 m (keine exakten GPS-Daten gespeichert)</span>
         <span class="pill" data-lang="es">Celda de ~50 m (no se guarda el GPS exacto)</span>
+        <span class="pill" data-lang="ko">약 50m 공간 셀(정확한 GPS는 저장 안 함)</span>
+        <span class="pill" data-lang="pt">Célula espacial de ~50 m (sem GPS exato)</span>
+        <span class="pill" data-lang="it">Cella spaziale di ~50 m (nessun GPS esatto salvato)</span>
         <span class="pill" data-lang="zh-Hans">约 50 米空间单元（不保存精确 GPS）</span>
         <span class="pill" data-lang="zh-Hant">約 50 公尺空間單元（不儲存精確 GPS）</span>
         <span class="pill" data-lang="en">100% offline HD poster export</span>
@@ -279,6 +314,9 @@
         <span class="pill" data-lang="ja">100%オフラインの高画質ポスター書き出し</span>
         <span class="pill" data-lang="de">100 % Offline-HD-Posterexport</span>
         <span class="pill" data-lang="es">Exportación de pósteres HD 100 % sin conexión</span>
+        <span class="pill" data-lang="ko">100% 오프라인 HD 포스터 내보내기</span>
+        <span class="pill" data-lang="pt">Exportação de pôster HD 100% offline</span>
+        <span class="pill" data-lang="it">Esportazione poster HD 100% offline</span>
         <span class="pill" data-lang="zh-Hans">100% 离线高清海报导出</span>
         <span class="pill" data-lang="zh-Hant">100% 離線高畫質海報匯出</span>
         <span class="pill" data-lang="en">Zero trackers</span>
@@ -286,6 +324,9 @@
         <span class="pill" data-lang="ja">トラッカーゼロ</span>
         <span class="pill" data-lang="de">Keine Tracker</span>
         <span class="pill" data-lang="es">Cero rastreadores</span>
+        <span class="pill" data-lang="ko">트래커 없음</span>
+        <span class="pill" data-lang="pt">Zero rastreadores</span>
+        <span class="pill" data-lang="it">Nessun tracker</span>
         <span class="pill" data-lang="zh-Hans">零跟踪器</span>
         <span class="pill" data-lang="zh-Hant">零追蹤器</span>
       </div>
@@ -298,6 +339,9 @@
         <span class="card-tag" data-lang="ja">プライバシー</span>
         <span class="card-tag" data-lang="de">Datenschutz</span>
         <span class="card-tag" data-lang="es">Privacidad</span>
+        <span class="card-tag" data-lang="ko">개인정보</span>
+        <span class="card-tag" data-lang="pt">Privacidade</span>
+        <span class="card-tag" data-lang="it">Privacy</span>
         <span class="card-tag" data-lang="zh-Hans">隐私</span>
         <span class="card-tag" data-lang="zh-Hant">隱私</span>
         <h3 data-lang="en">Privacy Policy</h3>
@@ -305,6 +349,9 @@
         <h3 data-lang="ja">プライバシーポリシー</h3>
         <h3 data-lang="de">Datenschutzerklärung</h3>
         <h3 data-lang="es">Política de privacidad</h3>
+        <h3 data-lang="ko">개인정보처리방침</h3>
+        <h3 data-lang="pt">Política de Privacidade</h3>
+        <h3 data-lang="it">Informativa sulla privacy</h3>
         <h3 data-lang="zh-Hans">隐私政策</h3>
         <h3 data-lang="zh-Hant">隱私權政策</h3>
         <p data-lang="en">How WhereVia World handles one-shot check-in location, on-device storage, OS backups, Google Maps tiles, offline exports, and Photos permissions.</p>
@@ -312,6 +359,9 @@
         <p data-lang="ja">WhereVia Worldが、チェックイン時に一度だけ取得する位置情報、端末内の保存、OSのバックアップ、Googleマップのタイル、オフライン書き出し、写真の権限をどう扱うかを説明します。</p>
         <p data-lang="de">Wie WhereVia World die einmalige Check-in-Position, die Speicherung auf dem Gerät, Betriebssystem-Sicherungen, Google-Maps-Kacheln, Offline-Exporte und Fotoberechtigungen behandelt.</p>
         <p data-lang="es">Cómo gestiona WhereVia World la ubicación puntual del check-in, el almacenamiento en el dispositivo, las copias del sistema, las teselas de Google Maps, las exportaciones sin conexión y los permisos de Fotos.</p>
+        <p data-lang="ko">체크인 시 한 번만 읽는 위치, 기기 내 저장, 운영체제 백업, Google 지도 타일, 오프라인 내보내기, 사진 권한을 WhereVia World가 어떻게 다루는지 설명해요.</p>
+        <p data-lang="pt">Como o WhereVia World trata a localização pontual do check-in, o armazenamento no dispositivo, os backups do sistema, os blocos do Google Maps, as exportações offline e as permissões de Fotos.</p>
+        <p data-lang="it">Come WhereVia World gestisce la posizione una tantum del check-in, l’archiviazione sul dispositivo, i backup del sistema, i riquadri di Google Maps, le esportazioni offline e i permessi Foto.</p>
         <p data-lang="zh-Hans">WhereVia World 如何处理打卡时的一次性定位、设备端存储、系统备份、Google 地图瓦片、离线导出和照片权限。</p>
         <p data-lang="zh-Hant">WhereVia World 如何處理打卡時的一次性定位、裝置端儲存、系統備份、Google 地圖圖磚、離線匯出與照片權限。</p>
       </a>
@@ -321,6 +371,9 @@
         <span class="card-tag" data-lang="ja">規約とライセンス</span>
         <span class="card-tag" data-lang="de">Bedingungen &amp; Lizenzen</span>
         <span class="card-tag" data-lang="es">Términos y licencias</span>
+        <span class="card-tag" data-lang="ko">약관 및 라이선스</span>
+        <span class="card-tag" data-lang="pt">Termos e licenças</span>
+        <span class="card-tag" data-lang="it">Termini e licenze</span>
         <span class="card-tag" data-lang="zh-Hans">条款与许可</span>
         <span class="card-tag" data-lang="zh-Hant">條款與授權</span>
         <h3 data-lang="en">Terms of Service</h3>
@@ -328,6 +381,9 @@
         <h3 data-lang="ja">利用規約</h3>
         <h3 data-lang="de">Nutzungsbedingungen</h3>
         <h3 data-lang="es">Términos de servicio</h3>
+        <h3 data-lang="ko">이용약관</h3>
+        <h3 data-lang="pt">Termos de Serviço</h3>
+        <h3 data-lang="it">Termini di servizio</h3>
         <h3 data-lang="zh-Hans">服务条款</h3>
         <h3 data-lang="zh-Hant">服務條款</h3>
         <p data-lang="en">Personal-use terms, non-navigation disclaimer, Google Maps terms, and full open geographic data attributions (Paris ODbL 1.0, ONS/OS 2026, NYC, Toronto, GeoNames).</p>
@@ -335,6 +391,9 @@
         <p data-lang="ja">個人利用の条件、ナビゲーション用途ではないことの免責、Googleマップの規約、オープンな地理データの出典表示一式（パリ ODbL 1.0、ONS/OS 2026、NYC、トロント、GeoNames）。</p>
         <p data-lang="de">Bedingungen für die persönliche Nutzung, Haftungsausschluss (keine Navigation), Google-Maps-Bedingungen und vollständige Quellenangaben zu offenen Geodaten (Paris ODbL 1.0, ONS/OS 2026, NYC, Toronto, GeoNames).</p>
         <p data-lang="es">Condiciones de uso personal, aviso de que no es navegación, condiciones de Google Maps y atribuciones completas de los datos geográficos abiertos (París ODbL 1.0, ONS/OS 2026, NYC, Toronto, GeoNames).</p>
+        <p data-lang="ko">개인 사용 조건, 내비게이션이 아니라는 면책, Google 지도 약관, 그리고 공개 지리 데이터 출처 전체(파리 ODbL 1.0, ONS/OS 2026, 뉴욕, 토론토, GeoNames).</p>
+        <p data-lang="pt">Condições de uso pessoal, isenção de que não é navegação, termos do Google Maps e atribuições completas dos dados geográficos abertos (Paris ODbL 1.0, ONS/OS 2026, NYC, Toronto, GeoNames).</p>
+        <p data-lang="it">Condizioni di uso personale, esclusione di responsabilità (non è navigazione), condizioni di Google Maps e attribuzioni complete dei dati geografici aperti (Parigi ODbL 1.0, ONS/OS 2026, NYC, Toronto, GeoNames).</p>
         <p data-lang="zh-Hans">个人使用条件、非导航免责声明、Google 地图条款，以及完整的开放地理数据署名（巴黎 ODbL 1.0、ONS/OS 2026、纽约、多伦多、GeoNames）。</p>
         <p data-lang="zh-Hant">個人使用條件、非導航免責聲明、Google 地圖條款，以及完整的開放地理資料出處標示（巴黎 ODbL 1.0、ONS/OS 2026、紐約、多倫多、GeoNames）。</p>
       </a>
@@ -344,6 +403,9 @@
         <span class="card-tag" data-lang="ja">ODbLデータ</span>
         <span class="card-tag" data-lang="de">ODbL-Daten</span>
         <span class="card-tag" data-lang="es">Datos ODbL</span>
+        <span class="card-tag" data-lang="ko">ODbL 데이터</span>
+        <span class="card-tag" data-lang="pt">Dados ODbL</span>
+        <span class="card-tag" data-lang="it">Dati ODbL</span>
         <span class="card-tag" data-lang="zh-Hans">ODbL 数据</span>
         <span class="card-tag" data-lang="zh-Hant">ODbL 資料</span>
         <h3 data-lang="en">Paris derived database (ODbL 1.0)</h3>
@@ -351,6 +413,9 @@
         <h3 data-lang="ja">パリの派生データベース（ODbL 1.0）</h3>
         <h3 data-lang="de">Abgeleitete Pariser Datenbank (ODbL 1.0)</h3>
         <h3 data-lang="es">Base de datos derivada de París (ODbL 1.0)</h3>
+        <h3 data-lang="ko">파리 파생 데이터베이스(ODbL 1.0)</h3>
+        <h3 data-lang="pt">Base de dados derivada de Paris (ODbL 1.0)</h3>
+        <h3 data-lang="it">Database derivato di Parigi (ODbL 1.0)</h3>
         <h3 data-lang="zh-Hans">巴黎衍生数据库（ODbL 1.0）</h3>
         <h3 data-lang="zh-Hant">巴黎衍生資料庫（ODbL 1.0）</h3>
         <p data-lang="en">Where the Paris quartier boundaries come from, what was adapted (≈3 m simplification, integer quantisation), and the direct download of the derived file paris.geo.json under ODbL 1.0.</p>
@@ -358,6 +423,9 @@
         <p data-lang="ja">パリのキャルティエ境界の出典、加えた改変（約3 mの簡略化と整数への量子化）、ODbL 1.0で公開する派生ファイル paris.geo.json の直接ダウンロード。</p>
         <p data-lang="de">Herkunft der Pariser Quartiergrenzen, vorgenommene Bearbeitungen (Vereinfachung auf ca. 3 m, ganzzahlige Quantisierung) und direkter Download der abgeleiteten Datei paris.geo.json unter ODbL 1.0.</p>
         <p data-lang="es">Origen de los límites de los quartiers de París, adaptaciones realizadas (simplificación de unos 3 m, cuantificación entera) y descarga directa del archivo derivado paris.geo.json bajo ODbL 1.0.</p>
+        <p data-lang="ko">파리 quartier 경계의 출처, 적용한 변형(약 3m 단순화, 정수 양자화), 그리고 ODbL 1.0으로 공개하는 파생 파일 paris.geo.json 직접 다운로드.</p>
+        <p data-lang="pt">De onde vêm os limites dos quartiers de Paris, o que foi adaptado (simplificação de cerca de 3 m, quantização em números inteiros) e o download direto do arquivo derivado paris.geo.json sob a ODbL 1.0.</p>
+        <p data-lang="it">Da dove provengono i confini dei quartiers di Parigi, cosa è stato adattato (semplificazione di circa 3 m, quantizzazione intera) e il download diretto del file derivato paris.geo.json con licenza ODbL 1.0.</p>
         <p data-lang="zh-Hans">巴黎街区边界的来源、所做的改编（约 3 米简化与整数量化），以及以 ODbL 1.0 开放的衍生文件 paris.geo.json 的直接下载。</p>
         <p data-lang="zh-Hant">巴黎街區邊界的來源、所做的改編（約 3 公尺簡化與整數量化），以及以 ODbL 1.0 開放的衍生檔案 paris.geo.json 的直接下載。</p>
       </a>
@@ -384,6 +452,18 @@
         <h3>Contacto</h3>
         <p>Para consultas sobre privacidad, licencias de datos o asuntos legales de WhereVia World, escribe a: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
       </div>
+      <div data-lang="ko">
+        <h3>문의</h3>
+        <p>WhereVia World의 개인정보, 데이터 라이선스 또는 법적 사항에 대한 문의는 다음 주소로 보내 주세요: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </div>
+      <div data-lang="pt">
+        <h3>Contato</h3>
+        <p>Para dúvidas sobre privacidade, licenças de dados ou assuntos legais do WhereVia World, entre em contato: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </div>
+      <div data-lang="it">
+        <h3>Contatti</h3>
+        <p>Per domande su privacy, licenze dei dati o questioni legali relative a WhereVia World, scrivi a: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </div>
       <div data-lang="zh-Hans">
         <h3>联系我们</h3>
         <p>如对 WhereVia World 的隐私、数据许可或法律事务有任何疑问，请联系：<strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
@@ -401,13 +481,16 @@
       <span data-lang="ja">静的ページ · Cookieなし · トラッカーなし</span>
       <span data-lang="de">Statische Seite · Keine Cookies · Keine Tracker</span>
       <span data-lang="es">Página estática · Sin cookies · Sin rastreadores</span>
+      <span data-lang="ko">정적 페이지 · 쿠키 없음 · 트래커 없음</span>
+      <span data-lang="pt">Página estática · Sem cookies · Sem rastreadores</span>
+      <span data-lang="it">Pagina statica · Nessun cookie · Nessun tracker</span>
       <span data-lang="zh-Hans">静态页面 · 无 Cookie · 无跟踪器</span>
       <span data-lang="zh-Hant">靜態頁面 · 無 Cookie · 無追蹤器</span>
     </footer>
   </div>
 
   <script>
-    var LANGS = ["en","fr","ja","de","es","zh-Hans","zh-Hant"];
+    var LANGS = ["en","fr","ja","de","es","ko","pt","it","zh-Hans","zh-Hant"];
     var LINKS = {"link-privacy":"privacy.html","link-terms":"terms.html","link-paris-odbl":"./paris-odbl.html"};
     // The first supported language of a tag: Chinese follows its script, and
     // otherwise its region (TW, HK and MO are Traditional).

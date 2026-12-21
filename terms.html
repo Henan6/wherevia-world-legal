@@ -58,10 +58,11 @@
       display: inline-flex;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 999px;
+      border-radius: 18px;
       padding: 3px;
       gap: 2px;
       flex-wrap: wrap;
+      max-width: 100%;
     }
     .lang-btn {
       border: 0;
@@ -121,13 +122,16 @@
       justify-content: space-between;
       gap: 8px;
     }
-    /* One language visible at a time: en, fr, ja, de, es, zh-Hans, zh-Hant. */
+    /* One language visible at a time: en, fr, ja, de, es, ko, pt, it, zh-Hans, zh-Hant. */
     [data-lang] { display: none; }
     html[data-active-lang="en"] [data-lang="en"] { display: block; }
     html[data-active-lang="fr"] [data-lang="fr"] { display: block; }
     html[data-active-lang="ja"] [data-lang="ja"] { display: block; }
     html[data-active-lang="de"] [data-lang="de"] { display: block; }
     html[data-active-lang="es"] [data-lang="es"] { display: block; }
+    html[data-active-lang="ko"] [data-lang="ko"] { display: block; }
+    html[data-active-lang="pt"] [data-lang="pt"] { display: block; }
+    html[data-active-lang="it"] [data-lang="it"] { display: block; }
     html[data-active-lang="zh-Hans"] [data-lang="zh-Hans"] { display: block; }
     html[data-active-lang="zh-Hant"] [data-lang="zh-Hant"] { display: block; }
     html[data-active-lang="en"] span[data-lang="en"],
@@ -140,10 +144,17 @@
     html[data-active-lang="de"] a[data-lang="de"] { display: inline; }
     html[data-active-lang="es"] span[data-lang="es"],
     html[data-active-lang="es"] a[data-lang="es"] { display: inline; }
+    html[data-active-lang="ko"] span[data-lang="ko"],
+    html[data-active-lang="ko"] a[data-lang="ko"] { display: inline; }
+    html[data-active-lang="pt"] span[data-lang="pt"],
+    html[data-active-lang="pt"] a[data-lang="pt"] { display: inline; }
+    html[data-active-lang="it"] span[data-lang="it"],
+    html[data-active-lang="it"] a[data-lang="it"] { display: inline; }
     html[data-active-lang="zh-Hans"] span[data-lang="zh-Hans"],
     html[data-active-lang="zh-Hans"] a[data-lang="zh-Hans"] { display: inline; }
     html[data-active-lang="zh-Hant"] span[data-lang="zh-Hant"],
     html[data-active-lang="zh-Hant"] a[data-lang="zh-Hant"] { display: inline; }
+    html[data-active-lang="ko"] body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif; }
     html[data-active-lang="ja"] body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", Meiryo, "Segoe UI", sans-serif; }
     html[data-active-lang="zh-Hans"] body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
     html[data-active-lang="zh-Hant"] body { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Segoe UI", sans-serif; }
@@ -159,6 +170,9 @@
           <span data-lang="ja">&larr; WhereVia World 法的情報</span>
           <span data-lang="de">&larr; WhereVia World Rechtliches</span>
           <span data-lang="es">&larr; WhereVia World Legal</span>
+          <span data-lang="ko">&larr; WhereVia World 법적 고지</span>
+          <span data-lang="pt">&larr; WhereVia World Legal</span>
+          <span data-lang="it">&larr; WhereVia World Note legali</span>
           <span data-lang="zh-Hans">&larr; WhereVia World 法律信息</span>
           <span data-lang="zh-Hant">&larr; WhereVia World 法律資訊</span>
         </a>
@@ -168,6 +182,9 @@
           <span data-lang="ja">利用規約</span>
           <span data-lang="de">Nutzungsbedingungen</span>
           <span data-lang="es">Términos de servicio</span>
+          <span data-lang="ko">이용약관</span>
+          <span data-lang="pt">Termos de Serviço</span>
+          <span data-lang="it">Termini di servizio</span>
           <span data-lang="zh-Hans">服务条款</span>
           <span data-lang="zh-Hant">服務條款</span>
         </h1>
@@ -178,6 +195,9 @@
         <button class="lang-btn" id="btn-ja" type="button" onclick="setLang('ja')">JA</button>
         <button class="lang-btn" id="btn-de" type="button" onclick="setLang('de')">DE</button>
         <button class="lang-btn" id="btn-es" type="button" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" id="btn-ko" type="button" onclick="setLang('ko')">KO</button>
+        <button class="lang-btn" id="btn-pt" type="button" onclick="setLang('pt')">PT</button>
+        <button class="lang-btn" id="btn-it" type="button" onclick="setLang('it')">IT</button>
         <button class="lang-btn" id="btn-zh-Hans" type="button" onclick="setLang('zh-Hans')">简</button>
         <button class="lang-btn" id="btn-zh-Hant" type="button" onclick="setLang('zh-Hant')">繁</button>
       </div>
@@ -428,6 +448,153 @@
       </section>
     </article>
 
+    <!-- ko -->
+    <article data-lang="ko" lang="ko">
+      <div class="meta">앱: WhereVia World (com.getwherevia.world) · 시행: 2026년</div>
+
+      <section>
+        <h2>1. 적용 범위 및 개인 사용</h2>
+        <p>WhereVia World는 개인적인 방문을 자발적으로 기록하고, 도시에서의 생활 반경을 사용자의 기기에서 시각화할 수 있게 해 줍니다. 이 앱은 개인적·비상업적 용도로 제공됩니다.</p>
+      </section>
+
+      <section>
+        <h2>2. 면책 — 내비게이션이나 방문 증명이 아닙니다</h2>
+        <p>WhereVia World는 내비게이션, 긴급 상황, 안전 또는 위치 확인 서비스가 아닙니다. 기록된 방문은 그 시점에 휴대폰이 보고한 내용만 반영하며, 법적 또는 공식적인 방문 증명이 되지 않습니다.</p>
+      </section>
+
+      <section>
+        <h2>3. 사용자의 기록과 내보낸 이미지</h2>
+        <p>휴대폰에 저장된 방문 기록과 내보낸 포스터는 사용자가 직접 관리합니다. 내보낸 이미지를 공개적으로 공유하기 전에, 표시된 지역과 활동 아이콘을 보여 줘도 괜찮은지 확인하세요.</p>
+      </section>
+
+      <section>
+        <h2>4. 제3자 서비스(Google 지도)</h2>
+        <p>대화형 기본 지도에는 Google 지도의 기능과 콘텐츠가 포함되어 있습니다. 이 앱을 사용하면 Google Maps/Google Earth 추가 서비스 약관(maps.google.com/help/terms_maps)과 Google 개인정보처리방침(policies.google.com/privacy)에 동의한 것으로 봅니다.</p>
+      </section>
+
+      <section>
+        <h2>5. 공개 지리 데이터 및 출처 표시</h2>
+        <p>WhereVia World는 각 공개 라이선스에 따른 오프라인 지리 데이터를 포함하고 있습니다.</p>
+        <ul>
+          <li>파리: Ville de Paris · ODbL 1.0(파생·변형한 quartier 데이터셋). 파생 데이터베이스 다운로드: <a class="ext paris-odbl" href="./paris-odbl.html">https://henan6.github.io/wherevia-world-legal/paris-odbl.html</a></li>
+          <li>런던: Office for National Statistics licensed under the Open Government Licence v3.0 · Contains OS data © Crown copyright and database right 2026.</li>
+          <li>뉴욕: NYC Department of City Planning · NYC Open Data.</li>
+          <li>토론토: Contains information licensed under the Open Government Licence – Toronto.</li>
+          <li>전 세계 지명: GeoNames(geonames.org) · CC BY 4.0(수정됨: 필터링 및 재구성).</li>
+          <li>내보내기용 표제 서체: Cormorant Garamond · SIL Open Font License 1.1.</li>
+        </ul>
+        <p>내보낸 포스터를 다시 배포할 때는 공개 라이선스 출처 표시 줄을 그대로 유지해 주세요.</p>
+      </section>
+
+      <section>
+        <h2>6. 제공 및 업데이트</h2>
+        <p>이 앱은 어떠한 종류의 보증 없이 “있는 그대로” 제공됩니다. 이 약관은 WhereVia World의 향후 버전에서 업데이트될 수 있습니다.</p>
+      </section>
+
+      <section>
+        <h2>7. 문의</h2>
+        <p>이 약관 또는 공개 데이터 라이선스에 대한 문의는 <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong> 로 보내 주세요.</p>
+      </section>
+    </article>
+
+    <!-- pt -->
+    <article data-lang="pt" lang="pt">
+      <div class="meta">Aplicativo: WhereVia World (com.getwherevia.world) · Em vigor: 2026</div>
+
+      <section>
+        <h2>1. Escopo e uso pessoal</h2>
+        <p>O WhereVia World permite registrar voluntariamente visitas pessoais e visualizar seus círculos de vida urbana no seu próprio dispositivo. O app é oferecido para uso pessoal e não comercial.</p>
+      </section>
+
+      <section>
+        <h2>2. Isenção — não é navegação nem prova de presença</h2>
+        <p>O WhereVia World não é um serviço de navegação, emergência, segurança ou verificação de localização. Uma visita registrada reflete apenas o que o seu dispositivo informou naquele momento e não constitui prova legal ou oficial de presença.</p>
+      </section>
+
+      <section>
+        <h2>3. Seus registros e imagens exportadas</h2>
+        <p>Você mantém o controle dos registros de visita armazenados no dispositivo e dos pôsteres que exporta. Antes de compartilhar publicamente uma imagem exportada, verifique se deseja exibir as áreas e os ícones de atividade mostrados.</p>
+      </section>
+
+      <section>
+        <h2>4. Serviços de terceiros (Google Maps)</h2>
+        <p>O mapa base interativo inclui recursos e conteúdo do Google Maps. Ao usar este app, você concorda em ficar vinculado aos Termos de Serviço Adicionais do Google Maps/Google Earth (maps.google.com/help/terms_maps) e à Política de Privacidade do Google (policies.google.com/privacy).</p>
+      </section>
+
+      <section>
+        <h2>5. Dados geográficos abertos e atribuições</h2>
+        <p>O WhereVia World inclui conjuntos de dados geográficos offline sob suas respectivas licenças abertas:</p>
+        <ul>
+          <li>Paris: Ville de Paris · ODbL 1.0 (conjunto de dados de quartiers derivado e adaptado). Download da base derivada: <a class="ext paris-odbl" href="./paris-odbl.html">https://henan6.github.io/wherevia-world-legal/paris-odbl.html</a></li>
+          <li>Londres: Office for National Statistics licensed under the Open Government Licence v3.0 · Contains OS data © Crown copyright and database right 2026.</li>
+          <li>Nova York: NYC Department of City Planning · NYC Open Data.</li>
+          <li>Toronto: Contains information licensed under the Open Government Licence – Toronto.</li>
+          <li>Nomes de lugares do mundo: GeoNames (geonames.org) · CC BY 4.0 (modificado: filtrado e reempacotado).</li>
+          <li>Fonte de títulos da exportação: Cormorant Garamond · SIL Open Font License 1.1.</li>
+        </ul>
+        <p>Mantenha intacta a linha de atribuição das licenças públicas ao redistribuir os pôsteres exportados.</p>
+      </section>
+
+      <section>
+        <h2>6. Disponibilidade e atualizações</h2>
+        <p>O app é fornecido “no estado em que se encontra”, sem garantia de qualquer tipo. Estes termos podem ser atualizados em versões futuras do WhereVia World.</p>
+      </section>
+
+      <section>
+        <h2>7. Contato</h2>
+        <p>Dúvidas sobre estes Termos ou sobre as licenças de dados abertos podem ser enviadas para: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <!-- it -->
+    <article data-lang="it" lang="it">
+      <div class="meta">App: WhereVia World (com.getwherevia.world) · In vigore: 2026</div>
+
+      <section>
+        <h2>1. Ambito e uso personale</h2>
+        <p>WhereVia World ti permette di registrare volontariamente le tue visite personali e di visualizzare i tuoi cerchi di vita urbana sul tuo dispositivo. L’app è fornita per uso personale e non commerciale.</p>
+      </section>
+
+      <section>
+        <h2>2. Esclusione di responsabilità — non è navigazione né prova di presenza</h2>
+        <p>WhereVia World non è un servizio di navigazione, emergenza, sicurezza o verifica della posizione. Una visita registrata riflette solo ciò che il tuo dispositivo ha riportato in quel momento e non costituisce una prova legale o ufficiale di presenza.</p>
+      </section>
+
+      <section>
+        <h2>3. I tuoi record e le immagini esportate</h2>
+        <p>Mantieni il controllo dei record delle visite memorizzati sul dispositivo e dei poster che esporti. Prima di condividere pubblicamente un’immagine esportata, valuta se vuoi mostrare le zone e le icone delle attività che vi compaiono.</p>
+      </section>
+
+      <section>
+        <h2>4. Servizi di terze parti (Google Maps)</h2>
+        <p>La mappa di base interattiva include funzioni e contenuti di Google Maps. Usando questa app accetti di essere vincolato dalle Condizioni d’uso aggiuntive di Google Maps/Google Earth (maps.google.com/help/terms_maps) e dalla Privacy Policy di Google (policies.google.com/privacy).</p>
+      </section>
+
+      <section>
+        <h2>5. Dati geografici aperti e attribuzioni</h2>
+        <p>WhereVia World include dataset geografici offline con le rispettive licenze aperte:</p>
+        <ul>
+          <li>Parigi: Ville de Paris · ODbL 1.0 (dataset dei quartiers derivato e adattato). Download del database derivato: <a class="ext paris-odbl" href="./paris-odbl.html">https://henan6.github.io/wherevia-world-legal/paris-odbl.html</a></li>
+          <li>Londra: Office for National Statistics licensed under the Open Government Licence v3.0 · Contains OS data © Crown copyright and database right 2026.</li>
+          <li>New York: NYC Department of City Planning · NYC Open Data.</li>
+          <li>Toronto: Contains information licensed under the Open Government Licence – Toronto.</li>
+          <li>Nomi di luoghi nel mondo: GeoNames (geonames.org) · CC BY 4.0 (modificato: filtrato e riconfezionato).</li>
+          <li>Carattere dei titoli per l’esportazione: Cormorant Garamond · SIL Open Font License 1.1.</li>
+        </ul>
+        <p>Mantieni intatta la riga di attribuzione delle licenze pubbliche quando ridistribuisci i poster esportati.</p>
+      </section>
+
+      <section>
+        <h2>6. Disponibilità e aggiornamenti</h2>
+        <p>L’app è fornita “così com’è”, senza garanzie di alcun tipo. Questi termini possono essere aggiornati nelle versioni future di WhereVia World.</p>
+      </section>
+
+      <section>
+        <h2>7. Contatti</h2>
+        <p>Le domande su questi Termini o sulle licenze dei dati aperti possono essere inviate a: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
     <!-- zh-Hans -->
     <article data-lang="zh-Hans" lang="zh-Hans">
       <div class="meta">应用：WhereVia World（com.getwherevia.world）· 生效：2026 年</div>
@@ -534,6 +701,9 @@
         <span data-lang="ja">プライバシーポリシー</span>
         <span data-lang="de">Datenschutzerklärung</span>
         <span data-lang="es">Política de privacidad</span>
+        <span data-lang="ko">개인정보처리방침</span>
+        <span data-lang="pt">Política de Privacidade</span>
+        <span data-lang="it">Informativa sulla privacy</span>
         <span data-lang="zh-Hans">隐私政策</span>
         <span data-lang="zh-Hant">隱私權政策</span>
       </a>
@@ -541,7 +711,7 @@
   </div>
 
   <script>
-    var LANGS = ["en","fr","ja","de","es","zh-Hans","zh-Hant"];
+    var LANGS = ["en","fr","ja","de","es","ko","pt","it","zh-Hans","zh-Hant"];
     var LINKS = {"link-home":"index.html","link-privacy":"privacy.html"};
     var PARIS_ODBL = "./paris-odbl.html";
     // The first supported language of a tag: Chinese follows its script, and
