@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" data-active-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>WhereVia World — Paris derived database (ODbL 1.0)</title>
+  <style>
+    :root {
+      --bg: #11131B;
+      --surface: #191C26;
+      --border: rgba(148, 143, 155, 0.22);
+      --text: #E6E8F2;
+      --muted: #B0ADBC;
+      --accent: #CEBDFF;
+      --accent-soft: rgba(206, 189, 255, 0.14);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 50% -10%, #192033 0%, #11131B 58%, #0D1017 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 22px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+    }
+    .back-link {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 500;
+      margin: 0;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    article section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+    p:last-child { margin-bottom: 0; }
+    ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    li { margin-bottom: 8px; }
+    a.ext { color: var(--accent); }
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    /* One language visible at a time: en, fr, ja, de, es, zh-Hans, zh-Hant. */
+    [data-lang] { display: none; }
+    html[data-active-lang="en"] [data-lang="en"] { display: block; }
+    html[data-active-lang="fr"] [data-lang="fr"] { display: block; }
+    html[data-active-lang="ja"] [data-lang="ja"] { display: block; }
+    html[data-active-lang="de"] [data-lang="de"] { display: block; }
+    html[data-active-lang="es"] [data-lang="es"] { display: block; }
+    html[data-active-lang="zh-Hans"] [data-lang="zh-Hans"] { display: block; }
+    html[data-active-lang="zh-Hant"] [data-lang="zh-Hant"] { display: block; }
+    html[data-active-lang="en"] span[data-lang="en"],
+    html[data-active-lang="en"] a[data-lang="en"] { display: inline; }
+    html[data-active-lang="fr"] span[data-lang="fr"],
+    html[data-active-lang="fr"] a[data-lang="fr"] { display: inline; }
+    html[data-active-lang="ja"] span[data-lang="ja"],
+    html[data-active-lang="ja"] a[data-lang="ja"] { display: inline; }
+    html[data-active-lang="de"] span[data-lang="de"],
+    html[data-active-lang="de"] a[data-lang="de"] { display: inline; }
+    html[data-active-lang="es"] span[data-lang="es"],
+    html[data-active-lang="es"] a[data-lang="es"] { display: inline; }
+    html[data-active-lang="zh-Hans"] span[data-lang="zh-Hans"],
+    html[data-active-lang="zh-Hans"] a[data-lang="zh-Hans"] { display: inline; }
+    html[data-active-lang="zh-Hant"] span[data-lang="zh-Hant"],
+    html[data-active-lang="zh-Hant"] a[data-lang="zh-Hant"] { display: inline; }
+    html[data-active-lang="ja"] body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", Meiryo, "Segoe UI", sans-serif; }
+    html[data-active-lang="zh-Hans"] body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
+    html[data-active-lang="zh-Hant"] body { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Segoe UI", sans-serif; }
+    .download {
+      display: inline-block;
+      margin: 6px 0 4px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 14.5px;
+      text-decoration: none;
+    }
+    .download:hover { text-decoration: underline; }
+    .facts { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+    .facts th, .facts td { text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--border); }
+    .facts th { color: var(--muted); font-weight: 600; width: 34%; }
+    .facts td { word-break: break-all; }
+    .facts td.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <a class="back-link" id="link-home" href="index.html">
+          <span data-lang="en">&larr; WhereVia World Legal</span>
+          <span data-lang="fr">&larr; Mentions légales WhereVia World</span>
+          <span data-lang="ja">&larr; WhereVia World 法的情報</span>
+          <span data-lang="de">&larr; WhereVia World Rechtliches</span>
+          <span data-lang="es">&larr; WhereVia World Legal</span>
+          <span data-lang="zh-Hans">&larr; WhereVia World 法律信息</span>
+          <span data-lang="zh-Hant">&larr; WhereVia World 法律資訊</span>
+        </a>
+        <h1>
+          <span data-lang="en">Paris derived database (ODbL 1.0)</span>
+          <span data-lang="fr">Base de données dérivée de Paris (ODbL 1.0)</span>
+          <span data-lang="ja">パリの派生データベース（ODbL 1.0）</span>
+          <span data-lang="de">Abgeleitete Pariser Datenbank (ODbL 1.0)</span>
+          <span data-lang="es">Base de datos derivada de París (ODbL 1.0)</span>
+          <span data-lang="zh-Hans">巴黎衍生数据库（ODbL 1.0）</span>
+          <span data-lang="zh-Hant">巴黎衍生資料庫（ODbL 1.0）</span>
+        </h1>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-fr" type="button" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" id="btn-ja" type="button" onclick="setLang('ja')">JA</button>
+        <button class="lang-btn" id="btn-de" type="button" onclick="setLang('de')">DE</button>
+        <button class="lang-btn" id="btn-es" type="button" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" id="btn-zh-Hans" type="button" onclick="setLang('zh-Hans')">简</button>
+        <button class="lang-btn" id="btn-zh-Hant" type="button" onclick="setLang('zh-Hant')">繁</button>
+      </div>
+    </header>
+
+    <article data-lang="en">
+      <div class="meta">Application: WhereVia World (com.getwherevia.world) · Derived database version 2026.12.05</div>
+
+      <section>
+        <h2>1. Source of the data</h2>
+        <p>The Paris area boundaries bundled in WhereVia World come from the open data portal of the <strong>Ville de Paris</strong> (publisher: Direction de l’Urbanisme): the dataset “Quartiers administratifs” (<a class="ext" href="https://opendata.paris.fr/explore/dataset/quartier_paris/" rel="noopener noreferrer">quartier_paris</a>, the 80 administrative quartiers of Paris) and, as parent areas, the dataset “Arrondissements” (<a class="ext" href="https://opendata.paris.fr/explore/dataset/arrondissements/" rel="noopener noreferrer">arrondissements</a>). Both are published under the <strong>Open Database License (<a class="ext" href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener noreferrer">ODbL 1.0</a>)</strong>. Both were retrieved on 2026-12-05.</p>
+       <p>Attribution: Contains data © Ville de Paris, made available under the ODbL 1.0.</p>
+      </section>
+
+      <section>
+        <h2>2. What we changed (adaptation)</h2>
+        <p>The original boundary files were adapted for offline use in the app: the outlines were simplified with a tolerance of about <strong>3 metres</strong>, and the coordinates were quantised to whole-number steps (1 step = 0.000001°, delta-encoded and shared between neighbouring areas) and packaged, together with area identifiers and display names, as a single file, <strong>paris.geo.json</strong>.</p>
+       <p>The file is used only to decide, offline on the phone, which Paris area a check-in belongs to. Because of the simplification it is not suitable for surveying or legal boundary determination.</p>
+      </section>
+
+      <section>
+        <h2>3. Licence of this derived database</h2>
+        <p>This derived database, <strong>paris.geo.json</strong>, is made available under the <strong>Open Database License (<a class="ext" href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener noreferrer">ODbL 1.0</a>)</strong>, the same licence as the source data. You may copy, distribute and adapt it, provided that you credit the Ville de Paris, keep this licence and notice with it, and offer any database you derive from it under the ODbL as well. It comes without warranty of any kind.</p>
+      </section>
+
+      <section>
+        <h2>4. Download</h2>
+        <p><a class="download" href="./paris.geo.json" download="paris.geo.json">Download paris.geo.json</a></p>
+       <table class="facts">
+         <tr><th>File</th><td>paris.geo.json (45,748 bytes)</td></tr>
+         <tr><th>Format</th><td>JSON, schema <code>wherevia.city-geo/1</code>, version 2026.12.05</td></tr>
+         <tr><th>Content</th><td>80 quartiers administratifs and 20 arrondissements</td></tr>
+         <tr><th>SHA-256</th><td class="mono">5f02ff18d7bc06e758d4cecfe01235abc9cea26071721e0167c23287b8e48a03</td></tr>
+         <tr><th>This page</th><td>https://henan6.github.io/wherevia-world-legal/paris-odbl.html</td></tr>
+       </table>
+       <p>The file is byte-for-byte the one bundled in the app.</p>
+      </section>
+
+      <section>
+        <h2>5. Contact</h2>
+        <p>Questions about this dataset or its licence may be directed to: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <article data-lang="fr">
+      <div class="meta">Application : WhereVia World (com.getwherevia.world) · Version de la base dérivée 2026.12.05</div>
+
+      <section>
+        <h2>1. Origine des données</h2>
+        <p>Les limites des zones de Paris intégrées à WhereVia World proviennent du portail de données ouvertes de la <strong>Ville de Paris</strong> (producteur : Direction de l’Urbanisme) : le jeu « Quartiers administratifs » (<a class="ext" href="https://opendata.paris.fr/explore/dataset/quartier_paris/" rel="noopener noreferrer">quartier_paris</a>, les 80 quartiers administratifs de Paris) et, comme zones parentes, le jeu « Arrondissements » (<a class="ext" href="https://opendata.paris.fr/explore/dataset/arrondissements/" rel="noopener noreferrer">arrondissements</a>). Les deux sont publiés sous <strong>Open Database License (<a class="ext" href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener noreferrer">ODbL 1.0</a>)</strong> et ont été récupérés le 5 décembre 2026.</p>
+       <p>Attribution : Contient des données © Ville de Paris, mises à disposition sous licence ODbL 1.0.</p>
+      </section>
+
+      <section>
+        <h2>2. Ce que nous avons modifié (adaptation)</h2>
+        <p>Les fichiers de limites d’origine ont été adaptés à un usage hors ligne : les contours ont été simplifiés avec une tolérance d’environ <strong>3 mètres</strong>, et les coordonnées ont été quantifiées en pas entiers (1 pas = 0,000001°, codage différentiel, arcs partagés entre zones voisines), puis regroupées, avec les identifiants et noms d’affichage des zones, dans un seul fichier : <strong>paris.geo.json</strong>.</p>
+       <p>Ce fichier sert uniquement à déterminer, hors ligne sur le téléphone, à quelle zone de Paris appartient un check-in. En raison de la simplification, il ne convient ni à l’arpentage ni à la détermination juridique de limites.</p>
+      </section>
+
+      <section>
+        <h2>3. Licence de cette base dérivée</h2>
+        <p>Cette base dérivée, <strong>paris.geo.json</strong>, est mise à disposition sous <strong>Open Database License (<a class="ext" href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener noreferrer">ODbL 1.0</a>)</strong>, la même licence que les données sources. Vous pouvez la copier, la diffuser et l’adapter, à condition de citer la Ville de Paris, de conserver cette licence et cette mention avec le fichier, et de proposer toute base que vous en dérivez également sous ODbL. Elle est fournie sans garantie d’aucune sorte.</p>
+      </section>
+
+      <section>
+        <h2>4. Téléchargement</h2>
+        <p><a class="download" href="./paris.geo.json" download="paris.geo.json">Télécharger paris.geo.json</a></p>
+       <table class="facts">
+         <tr><th>Fichier</th><td>paris.geo.json (45 748 octets)</td></tr>
+         <tr><th>Format</th><td>JSON, schéma <code>wherevia.city-geo/1</code>, version 2026.12.05</td></tr>
+         <tr><th>Contenu</th><td>80 quartiers administratifs et 20 arrondissements</td></tr>
+         <tr><th>SHA-256</th><td class="mono">5f02ff18d7bc06e758d4cecfe01235abc9cea26071721e0167c23287b8e48a03</td></tr>
+         <tr><th>Cette page</th><td>https://henan6.github.io/wherevia-world-legal/paris-odbl.html</td></tr>
+       </table>
+       <p>Le fichier est identique, octet pour octet, à celui embarqué dans l’application.</p>
+      </section>
+
+      <section>
+        <h2>5. Contact</h2>
+        <p>Pour toute question sur ce jeu de données ou sa licence : <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <article data-lang="ja" lang="ja">
+      <div class="meta">アプリ：WhereVia World（com.getwherevia.world）· 派生データベースのバージョン 2026.12.05</div>
+
+      <section>
+        <h2>1. データの出典</h2>
+        <p>WhereVia Worldに同梱しているパリのエリア境界は、<strong>パリ市（Ville de Paris）</strong>のオープンデータポータル（公開元：Direction de l’Urbanisme）のデータセット「Quartiers administratifs」（<a class="ext" href="https://opendata.paris.fr/explore/dataset/quartier_paris/" rel="noopener noreferrer">quartier_paris</a>、パリの80の行政区画キャルティエ）と、上位エリアとして用いる「Arrondissements」（<a class="ext" href="https://opendata.paris.fr/explore/dataset/arrondissements/" rel="noopener noreferrer">arrondissements</a>）に基づきます。いずれも<strong>Open Database License（<a class="ext" href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener noreferrer">ODbL 1.0</a>）</strong>で公開されており、2026年12月5日に取得しました。</p>
+       <p>出典表示：Contains data © Ville de Paris, made available under the ODbL 1.0.</p>
+      </section>
+
+      <section>
+        <h2>2. 加えた改変（翻案）</h2>
+        <p>元の境界データは、アプリでのオフライン利用のために改変しました。輪郭線を約<strong>3メートル</strong>の許容誤差で簡略化し、座標を整数のステップ（1ステップ＝0.000001°、差分符号化し、隣接するエリア間で共有）に量子化したうえで、エリアIDと表示名とともに1つのファイル<strong>paris.geo.json</strong>にまとめています。</p>
+       <p>このファイルは、チェックインがパリのどのエリアに属するかを、スマートフォン上でオフラインに判定するためだけに使われます。簡略化しているため、測量や法的な境界の確定には使えません。</p>
+      </section>
+
+      <section>
+        <h2>3. この派生データベースのライセンス</h2>
+        <p>この派生データベース<strong>paris.geo.json</strong>は、元データと同じ<strong>Open Database License（<a class="ext" href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener noreferrer">ODbL 1.0</a>）</strong>で公開します。パリ市のクレジットを表示し、このライセンスと表示をファイルに添えたまま、この派生データベースから作成したデータベースもODbLで提供する限り、複製・配布・改変ができます。いかなる保証も付きません。</p>
+      </section>
+
+      <section>
+        <h2>4. ダウンロード</h2>
+        <p><a class="download" href="./paris.geo.json" download="paris.geo.json">paris.geo.json をダウンロード</a></p>
+       <table class="facts">
+         <tr><th>ファイル</th><td>paris.geo.json（45,748バイト）</td></tr>
+         <tr><th>形式</th><td>JSON、スキーマ <code>wherevia.city-geo/1</code>、バージョン 2026.12.05</td></tr>
+         <tr><th>内容</th><td>80の行政区画キャルティエと20のアロンディスマン</td></tr>
+         <tr><th>SHA-256</th><td class="mono">5f02ff18d7bc06e758d4cecfe01235abc9cea26071721e0167c23287b8e48a03</td></tr>
+         <tr><th>このページ</th><td>https://henan6.github.io/wherevia-world-legal/paris-odbl.html</td></tr>
+       </table>
+       <p>このファイルは、アプリに同梱されているものとバイト単位で同一です。</p>
+      </section>
+
+      <section>
+        <h2>5. お問い合わせ</h2>
+        <p>このデータセットやライセンスに関するご質問は、次の宛先までご連絡ください：<strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <article data-lang="de" lang="de">
+      <div class="meta">Anwendung: WhereVia World (com.getwherevia.world) · Version der abgeleiteten Datenbank 2026.12.05</div>
+
+      <section>
+        <h2>1. Herkunft der Daten</h2>
+        <p>Die in WhereVia World enthaltenen Pariser Gebietsgrenzen stammen vom Open-Data-Portal der <strong>Ville de Paris</strong> (Herausgeber: Direction de l’Urbanisme): dem Datensatz „Quartiers administratifs“ (<a class="ext" href="https://opendata.paris.fr/explore/dataset/quartier_paris/" rel="noopener noreferrer">quartier_paris</a>, die 80 Verwaltungsviertel von Paris) und, als übergeordnete Gebiete, dem Datensatz „Arrondissements“ (<a class="ext" href="https://opendata.paris.fr/explore/dataset/arrondissements/" rel="noopener noreferrer">arrondissements</a>). Beide stehen unter der <strong>Open Database License (<a class="ext" href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener noreferrer">ODbL 1.0</a>)</strong> und wurden am 5. Dezember 2026 abgerufen.</p>
+       <p>Quellenangabe: Contains data © Ville de Paris, made available under the ODbL 1.0.</p>
+      </section>
+
+      <section>
+        <h2>2. Was wir geändert haben (Bearbeitung)</h2>
+        <p>Die ursprünglichen Grenzdateien wurden für die Offline-Nutzung in der App bearbeitet: Die Umrisse wurden mit einer Toleranz von etwa <strong>3 Metern</strong> vereinfacht, die Koordinaten wurden auf ganzzahlige Schritte quantisiert (1 Schritt = 0,000001°, Delta-Kodierung, gemeinsame Bögen benachbarter Gebiete) und zusammen mit Gebiets-IDs und Anzeigenamen in einer einzigen Datei, <strong>paris.geo.json</strong>, verpackt.</p>
+       <p>Die Datei dient ausschließlich dazu, offline auf dem Telefon zu bestimmen, zu welchem Pariser Gebiet ein Check-in gehört. Wegen der Vereinfachung eignet sie sich nicht für Vermessungen oder rechtliche Grenzfeststellungen.</p>
+      </section>
+
+      <section>
+        <h2>3. Lizenz dieser abgeleiteten Datenbank</h2>
+        <p>Diese abgeleitete Datenbank, <strong>paris.geo.json</strong>, wird unter der <strong>Open Database License (<a class="ext" href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener noreferrer">ODbL 1.0</a>)</strong> bereitgestellt, derselben Lizenz wie die Quelldaten. Sie dürfen sie kopieren, weitergeben und bearbeiten, sofern Sie die Ville de Paris nennen, diese Lizenz und diesen Hinweis mitführen und jede daraus abgeleitete Datenbank ebenfalls unter der ODbL anbieten. Sie wird ohne jegliche Gewährleistung bereitgestellt.</p>
+      </section>
+
+      <section>
+        <h2>4. Download</h2>
+        <p><a class="download" href="./paris.geo.json" download="paris.geo.json">paris.geo.json herunterladen</a></p>
+       <table class="facts">
+         <tr><th>Datei</th><td>paris.geo.json (45.748 Bytes)</td></tr>
+         <tr><th>Format</th><td>JSON, Schema <code>wherevia.city-geo/1</code>, Version 2026.12.05</td></tr>
+         <tr><th>Inhalt</th><td>80 Quartiers administratifs und 20 Arrondissements</td></tr>
+         <tr><th>SHA-256</th><td class="mono">5f02ff18d7bc06e758d4cecfe01235abc9cea26071721e0167c23287b8e48a03</td></tr>
+         <tr><th>Diese Seite</th><td>https://henan6.github.io/wherevia-world-legal/paris-odbl.html</td></tr>
+       </table>
+       <p>Die Datei ist Byte für Byte identisch mit der in der App enthaltenen.</p>
+      </section>
+
+      <section>
+        <h2>5. Kontakt</h2>
+        <p>Fragen zu diesem Datensatz oder seiner Lizenz richten Sie bitte an: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <article data-lang="es" lang="es">
+      <div class="meta">Aplicación: WhereVia World (com.getwherevia.world) · Versión de la base derivada 2026.12.05</div>
+
+      <section>
+        <h2>1. Origen de los datos</h2>
+        <p>Los límites de las zonas de París incluidos en WhereVia World proceden del portal de datos abiertos de la <strong>Ville de Paris</strong> (editor: Direction de l’Urbanisme): el conjunto «Quartiers administratifs» (<a class="ext" href="https://opendata.paris.fr/explore/dataset/quartier_paris/" rel="noopener noreferrer">quartier_paris</a>, los 80 barrios administrativos de París) y, como zonas superiores, el conjunto «Arrondissements» (<a class="ext" href="https://opendata.paris.fr/explore/dataset/arrondissements/" rel="noopener noreferrer">arrondissements</a>). Ambos se publican bajo la <strong>Open Database License (<a class="ext" href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener noreferrer">ODbL 1.0</a>)</strong> y se obtuvieron el 5 de diciembre de 2026.</p>
+       <p>Atribución: Contains data © Ville de Paris, made available under the ODbL 1.0.</p>
+      </section>
+
+      <section>
+        <h2>2. Qué hemos modificado (adaptación)</h2>
+        <p>Los archivos de límites originales se adaptaron para su uso sin conexión en la app: los contornos se simplificaron con una tolerancia de unos <strong>3 metros</strong>, y las coordenadas se cuantificaron en pasos enteros (1 paso = 0,000001°, codificación diferencial, arcos compartidos entre zonas vecinas) y se empaquetaron, junto con los identificadores y nombres de las zonas, en un único archivo: <strong>paris.geo.json</strong>.</p>
+       <p>El archivo solo sirve para decidir, sin conexión y en el teléfono, a qué zona de París pertenece un check-in. Por la simplificación, no es adecuado para topografía ni para determinar límites legales.</p>
+      </section>
+
+      <section>
+        <h2>3. Licencia de esta base de datos derivada</h2>
+        <p>Esta base de datos derivada, <strong>paris.geo.json</strong>, se ofrece bajo la <strong>Open Database License (<a class="ext" href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener noreferrer">ODbL 1.0</a>)</strong>, la misma licencia que los datos de origen. Puedes copiarla, distribuirla y adaptarla, siempre que cites a la Ville de Paris, conserves esta licencia y este aviso junto con ella y ofrezcas también bajo la ODbL cualquier base de datos que derives de ella. Se proporciona sin garantía de ningún tipo.</p>
+      </section>
+
+      <section>
+        <h2>4. Descarga</h2>
+        <p><a class="download" href="./paris.geo.json" download="paris.geo.json">Descargar paris.geo.json</a></p>
+       <table class="facts">
+         <tr><th>Archivo</th><td>paris.geo.json (45.748 bytes)</td></tr>
+         <tr><th>Formato</th><td>JSON, esquema <code>wherevia.city-geo/1</code>, versión 2026.12.05</td></tr>
+         <tr><th>Contenido</th><td>80 quartiers administratifs y 20 arrondissements</td></tr>
+         <tr><th>SHA-256</th><td class="mono">5f02ff18d7bc06e758d4cecfe01235abc9cea26071721e0167c23287b8e48a03</td></tr>
+         <tr><th>Esta página</th><td>https://henan6.github.io/wherevia-world-legal/paris-odbl.html</td></tr>
+       </table>
+       <p>El archivo es idéntico, byte a byte, al incluido en la app.</p>
+      </section>
+
+      <section>
+        <h2>5. Contacto</h2>
+        <p>Las preguntas sobre este conjunto de datos o su licencia pueden dirigirse a: <strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <article data-lang="zh-Hans" lang="zh-Hans">
+      <div class="meta">应用：WhereVia World（com.getwherevia.world）· 衍生数据库版本 2026.12.05</div>
+
+      <section>
+        <h2>1. 数据来源</h2>
+        <p>WhereVia World 内置的巴黎区域边界来自<strong>巴黎市（Ville de Paris）</strong>开放数据门户（发布方：Direction de l’Urbanisme）：数据集“Quartiers administratifs”（<a class="ext" href="https://opendata.paris.fr/explore/dataset/quartier_paris/" rel="noopener noreferrer">quartier_paris</a>，巴黎 80 个行政街区），以及作为上级区域使用的“Arrondissements”（<a class="ext" href="https://opendata.paris.fr/explore/dataset/arrondissements/" rel="noopener noreferrer">arrondissements</a>）。两者均以 <strong>Open Database License（<a class="ext" href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener noreferrer">ODbL 1.0</a>）</strong>发布，并于 2026 年 12 月 5 日获取。</p>
+       <p>署名：Contains data © Ville de Paris, made available under the ODbL 1.0.</p>
+      </section>
+
+      <section>
+        <h2>2. 我们做了哪些改编</h2>
+        <p>为了在应用中离线使用，我们对原始边界文件做了改编：轮廓按约 <strong>3 米</strong>的容差进行了简化，坐标被量化为整数步长（1 步 = 0.000001°，采用差分编码，相邻区域共用边界弧线），并与区域编号、显示名称一起封装为单个文件 <strong>paris.geo.json</strong>。</p>
+       <p>该文件仅用于在手机上离线判断一次打卡属于巴黎的哪个区域。由于经过简化，它不适用于测绘或法律意义上的边界认定。</p>
+      </section>
+
+      <section>
+        <h2>3. 本衍生数据库的许可</h2>
+        <p>本衍生数据库 <strong>paris.geo.json</strong> 继续以与源数据相同的 <strong>Open Database License（<a class="ext" href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener noreferrer">ODbL 1.0</a>）</strong>开放获取。只要你标明巴黎市的来源、随文件保留本许可与声明，并将由它衍生出的任何数据库同样以 ODbL 提供，就可以复制、分发和改编。本数据库不附带任何形式的保证。</p>
+      </section>
+
+      <section>
+        <h2>4. 下载</h2>
+        <p><a class="download" href="./paris.geo.json" download="paris.geo.json">下载 paris.geo.json</a></p>
+       <table class="facts">
+         <tr><th>文件</th><td>paris.geo.json（45,748 字节）</td></tr>
+         <tr><th>格式</th><td>JSON，schema <code>wherevia.city-geo/1</code>，版本 2026.12.05</td></tr>
+         <tr><th>内容</th><td>80 个行政街区（quartier）和 20 个区（arrondissement）</td></tr>
+         <tr><th>SHA-256</th><td class="mono">5f02ff18d7bc06e758d4cecfe01235abc9cea26071721e0167c23287b8e48a03</td></tr>
+         <tr><th>本页地址</th><td>https://henan6.github.io/wherevia-world-legal/paris-odbl.html</td></tr>
+       </table>
+       <p>该文件与应用内置的文件逐字节一致。</p>
+      </section>
+
+      <section>
+        <h2>5. 联系我们</h2>
+        <p>如对该数据集或其许可有任何疑问，请联系：<strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <article data-lang="zh-Hant" lang="zh-Hant">
+      <div class="meta">應用程式：WhereVia World（com.getwherevia.world）· 衍生資料庫版本 2026.12.05</div>
+
+      <section>
+        <h2>1. 資料來源</h2>
+        <p>WhereVia World 內建的巴黎區域邊界來自<strong>巴黎市（Ville de Paris）</strong>開放資料入口網站（發布者：Direction de l’Urbanisme）：資料集「Quartiers administratifs」（<a class="ext" href="https://opendata.paris.fr/explore/dataset/quartier_paris/" rel="noopener noreferrer">quartier_paris</a>，巴黎 80 個行政街區），以及作為上級區域使用的「Arrondissements」（<a class="ext" href="https://opendata.paris.fr/explore/dataset/arrondissements/" rel="noopener noreferrer">arrondissements</a>）。兩者均以 <strong>Open Database License（<a class="ext" href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener noreferrer">ODbL 1.0</a>）</strong>發布，並於 2026 年 12 月 5 日取得。</p>
+       <p>出處標示：Contains data © Ville de Paris, made available under the ODbL 1.0.</p>
+      </section>
+
+      <section>
+        <h2>2. 我們做了哪些改編</h2>
+        <p>為了在 App 中離線使用，我們對原始邊界檔案做了改編：輪廓依約 <strong>3 公尺</strong>的容差進行了簡化，座標被量化為整數步長（1 步 = 0.000001°，採用差分編碼，相鄰區域共用邊界弧線），並與區域編號、顯示名稱一起封裝為單一檔案 <strong>paris.geo.json</strong>。</p>
+       <p>該檔案僅用於在手機上離線判斷一次打卡屬於巴黎的哪個區域。由於經過簡化，它不適用於測量或法律意義上的邊界認定。</p>
+      </section>
+
+      <section>
+        <h2>3. 本衍生資料庫的授權</h2>
+        <p>本衍生資料庫 <strong>paris.geo.json</strong> 繼續以與來源資料相同的 <strong>Open Database License（<a class="ext" href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener noreferrer">ODbL 1.0</a>）</strong>開放取得。只要你標明巴黎市的來源、隨檔案保留本授權與聲明，並將由它衍生出的任何資料庫同樣以 ODbL 提供，就可以複製、散布和改編。本資料庫不附帶任何形式的保證。</p>
+      </section>
+
+      <section>
+        <h2>4. 下載</h2>
+        <p><a class="download" href="./paris.geo.json" download="paris.geo.json">下載 paris.geo.json</a></p>
+       <table class="facts">
+         <tr><th>檔案</th><td>paris.geo.json（45,748 位元組）</td></tr>
+         <tr><th>格式</th><td>JSON，schema <code>wherevia.city-geo/1</code>，版本 2026.12.05</td></tr>
+         <tr><th>內容</th><td>80 個行政街區（quartier）與 20 個區（arrondissement）</td></tr>
+         <tr><th>SHA-256</th><td class="mono">5f02ff18d7bc06e758d4cecfe01235abc9cea26071721e0167c23287b8e48a03</td></tr>
+         <tr><th>本頁網址</th><td>https://henan6.github.io/wherevia-world-legal/paris-odbl.html</td></tr>
+       </table>
+       <p>該檔案與 App 內建的檔案逐位元組一致。</p>
+      </section>
+
+      <section>
+        <h2>5. 聯絡我們</h2>
+        <p>如對該資料集或其授權有任何疑問，請聯絡：<strong><a href="mailto:contact@wherevia.fr">contact@wherevia.fr</a></strong></p>
+      </section>
+    </article>
+
+    <footer>
+      <span>WhereVia World · com.getwherevia.world</span>
+      <span>
+        <a class="ext" id="link-privacy" href="privacy.html"><span data-lang="en">Privacy Policy</span><span data-lang="fr">Politique de confidentialité</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="de">Datenschutzerklärung</span><span data-lang="es">Política de privacidad</span><span data-lang="zh-Hans">隐私政策</span><span data-lang="zh-Hant">隱私權政策</span></a>
+        ·
+        <a class="ext" id="link-terms" href="terms.html"><span data-lang="en">Terms of Service</span><span data-lang="fr">Conditions d’utilisation</span><span data-lang="ja">利用規約</span><span data-lang="de">Nutzungsbedingungen</span><span data-lang="es">Términos de servicio</span><span data-lang="zh-Hans">服务条款</span><span data-lang="zh-Hant">服務條款</span></a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    var LANGS = ["en","fr","ja","de","es","zh-Hans","zh-Hant"];
+    var LINKS = {"link-home":"index.html","link-privacy":"privacy.html","link-terms":"terms.html"};
+    // The first supported language of a tag: Chinese follows its script, and
+    // otherwise its region (TW, HK and MO are Traditional).
+    function match(tag) {
+      var lower = String(tag || '').toLowerCase().replace(/_/g, '-');
+      var base = lower.split('-')[0];
+      if (base === 'zh') {
+        return /hant|-tw|-hk|-mo/.test(lower) ? 'zh-Hant' : 'zh-Hans';
+      }
+      return LANGS.indexOf(base) >= 0 ? base : null;
+    }
+    function setLang(lang) {
+      var normalized = match(lang) || 'en';
+      document.documentElement.setAttribute('data-active-lang', normalized);
+      document.documentElement.setAttribute('lang', normalized);
+      LANGS.forEach(function (l) {
+        document.getElementById('btn-' + l).classList.toggle('active', l === normalized);
+      });
+      Object.keys(LINKS).forEach(function (id) {
+        document.getElementById(id).href = LINKS[id] + '?lang=' + normalized;
+      });
+    }
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var detected = match(params.get('lang'));
+      var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; !detected && i < list.length; i++) detected = match(list[i]);
+      setLang(detected || 'en');
+    })();
+  </script>
+</body>
+</html>
